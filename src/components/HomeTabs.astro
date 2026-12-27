@@ -1,0 +1,30 @@
+---
+const tabs = [
+  { id: 'home', label: 'Home' },
+  { id: 'work', label: 'Work' },
+  { id: 'reliability', label: 'Impact' },
+  { id: 'experience', label: 'Career' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'lab', label: 'Lab' },
+  { id: 'contact', label: 'Contact' },
+] as const;
+---
+
+<div class="home-tabs" role="tablist" aria-label="Portfolio sections">
+  {
+    tabs.map((tab, index) => (
+      <button
+        type="button"
+        class:list={['home-tab', index === 0 && 'is-active']}
+        role="tab"
+        id={`tab-${tab.id}`}
+        data-home-tab={tab.id}
+        aria-controls={`panel-${tab.id}`}
+        aria-selected={index === 0 ? 'true' : 'false'}
+        tabindex={index === 0 ? 0 : -1}
+      >
+        {tab.label}
+      </button>
+    ))
+  }
+</div>

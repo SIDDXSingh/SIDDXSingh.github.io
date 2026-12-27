@@ -491,3 +491,431 @@ html.js .reveal.is-visible {
     width: auto;
   }
 }
+
+.home-tabs,
+.flashpay-mobile {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  html.js body.is-home .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  body {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .site-header > div {
+    gap: 0.65rem;
+    padding: 0.65rem 1.05rem;
+  }
+
+  .site-header img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .theme-toggle,
+  .menu-toggle,
+  .nav-resume {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .home-tabs {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    position: sticky;
+    top: 53px;
+    z-index: 40;
+    padding: 0.6rem 1.05rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+    background: color-mix(in srgb, var(--color-bg) 94%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .home-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-muted);
+    border-radius: 999px;
+    padding: 0.38rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  .home-tab.is-active {
+    border-color: transparent;
+    background: var(--color-accent);
+    color: #f7f3ea;
+  }
+
+  html.dark .home-tab.is-active {
+    color: #0b1220;
+  }
+
+  body.is-home .home-panel {
+    display: none;
+  }
+
+  body.is-home .home-panel.is-active {
+    display: block;
+  }
+
+  .section-pad,
+  .section-pad-wide,
+  body.is-home .section-pad-wide {
+    padding: 1.7rem 1.25rem 2.5rem;
+  }
+
+  .page-header {
+    padding-top: 1.6rem;
+  }
+
+  .heading-page {
+    font-size: 1.45rem;
+  }
+
+  .heading-section {
+    font-size: 1.28rem;
+  }
+
+  .section-lead {
+    margin-top: 0.9rem;
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+
+  .eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 0.58rem 0.95rem;
+    font-size: 0.86rem;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    column-gap: 0.85rem;
+    row-gap: 1rem;
+    align-items: start;
+  }
+
+  .hero-figure {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    max-width: 64px;
+    margin: 0;
+  }
+
+  .hero-photo {
+    border-radius: 0.7rem;
+  }
+
+  .hero-body {
+    display: contents;
+  }
+
+  .hero-grid .eyebrow {
+    display: none;
+  }
+
+  .hero-title,
+  .hero-title.mt-4 {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    margin-top: 0;
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .hero-copy {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 0;
+    gap: 0.65rem;
+  }
+
+  .hero-actions a {
+    width: 100%;
+  }
+
+  .hero-actions a:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .partner-logos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+
+  .partner-logos .logo-chip {
+    width: 100%;
+    min-height: 44px;
+    justify-content: flex-start;
+  }
+
+  .partner-logos li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .partner-logos .brand-logo-wide {
+    height: 18px;
+    max-width: 92px;
+  }
+
+  .logo-chip {
+    gap: 0.45rem;
+    padding: 0.45rem 0.75rem;
+    font-size: 12px;
+  }
+
+  .work-card .eyebrow {
+    line-height: 1.45;
+  }
+
+  .work-meta {
+    align-items: center;
+  }
+
+  .work-meta .font-mono {
+    display: block;
+    width: 100%;
+    line-height: 1.5;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .metric-grid li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .metric-card {
+    padding: 1.05rem 0.95rem 1.1rem;
+    border-radius: 0.9rem;
+  }
+
+  .metric-card .text-3xl,
+  .metric-card p:first-child {
+    font-size: 1.3rem;
+  }
+
+  .metric-card p:nth-child(2) {
+    margin-top: 0.55rem;
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  .metric-card p:nth-child(3) {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.74rem;
+    line-height: 1.5;
+  }
+
+  .surface-card {
+    border-radius: 0.9rem;
+  }
+
+  .surface-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .work-card .p-5,
+  .work-card .md\:p-6 {
+    padding: 1.15rem 1.1rem 1.2rem;
+  }
+
+  .work-card h3 {
+    margin-top: 0.55rem;
+    font-size: 1.1rem;
+  }
+
+  .work-card p,
+  .work-card li,
+  .work-card a {
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .work-card ul {
+    display: none;
+  }
+
+  .flashpay-strip {
+    gap: 0.7rem;
+    padding: 1rem 1rem 0;
+  }
+
+  .flashpay-strip img {
+    height: 124px;
+    border-radius: 0.7rem;
+  }
+
+  .skill-marquees {
+    display: none;
+  }
+
+  .skill-card {
+    padding: 1.1rem 1.05rem;
+  }
+
+  .skill-card .text-lg {
+    font-size: 0.98rem;
+  }
+
+  .skill-card .text-base {
+    margin-top: 0.6rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .project-cover,
+  .project-cover-sm {
+    height: 148px;
+  }
+
+  .flashpay-gallery {
+    display: none;
+  }
+
+  .flashpay-mobile {
+    display: block;
+  }
+
+  .flashpay-mobile-tabs {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+    scrollbar-width: none;
+  }
+
+  .flashpay-mobile-tab {
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-muted);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .flashpay-mobile-tab.is-active {
+    border-color: transparent;
+    background: var(--color-accent);
+    color: #f7f3ea;
+  }
+
+  html.dark .flashpay-mobile-tab.is-active {
+    color: #0b1220;
+  }
+
+  .flashpay-screen {
+    height: 320px;
+  }
+
+  footer .text-xl {
+    font-size: 1.02rem;
+  }
+
+  footer .p-6,
+  .p-5,
+  .p-6 {
+    padding: 1.15rem;
+  }
+
+  .mt-3,
+  .mt-4,
+  .mt-5 {
+    margin-top: 0.85rem;
+  }
+
+  .mt-8,
+  .mt-10,
+  .mt-12 {
+    margin-top: 1.6rem;
+  }
+
+  .mb-4 {
+    margin-bottom: 0.9rem;
+  }
+
+  .space-y-2 > :not([hidden]) ~ :not([hidden]),
+  .space-y-3 > :not([hidden]) ~ :not([hidden]),
+  .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.85rem;
+  }
+
+  .space-y-12 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 2rem;
+  }
+
+  .gap-2 {
+    gap: 0.65rem;
+  }
+
+  .gap-3,
+  .gap-4,
+  .gap-5,
+  .gap-10 {
+    gap: 1rem;
+  }
+
+  .text-lg {
+    font-size: 0.98rem;
+  }
+
+  .text-xl,
+  .text-2xl {
+    font-size: 1.1rem;
+  }
+
+  .text-3xl,
+  .md\:text-5xl,
+  .text-4xl {
+    font-size: 1.35rem;
+  }
+
+  article.section-pad-wide section,
+  .resume-sheet section {
+    margin-top: 1.8rem;
+  }
+
+  .resume-sheet,
+  .resume-toolbar {
+    padding: 1.2rem;
+  }
+}

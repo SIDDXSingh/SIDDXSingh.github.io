@@ -6,12 +6,14 @@ interface Props {
   title?: string;
   description?: string;
   path?: string;
+  home?: boolean;
 }
 
 const {
   title = site.name,
   description = site.summary,
   path = '/',
+  home = false,
 } = Astro.props;
 
 const canonical = new URL(path, site.url).href;
@@ -50,7 +52,7 @@ const fullTitle = title === site.name ? `${site.name} · ${site.role} at ${site.
       })();
     </script>
   </head>
-  <body class="min-h-screen antialiased">
+  <body class:list={['min-h-screen antialiased', home && 'is-home']} data-home-tab={home ? 'home' : undefined}>
     <slot />
     <script>
       import '../scripts/theme.ts';
@@ -58,6 +60,8 @@ const fullTitle = title === site.name ? `${site.name} · ${site.role} at ${site.
       import '../scripts/reveal.ts';
       import '../scripts/nav.ts';
       import '../scripts/skills.ts';
+      import '../scripts/home-tabs.ts';
+      import '../scripts/flashpay-gallery.ts';
     </script>
   </body>
 </html>

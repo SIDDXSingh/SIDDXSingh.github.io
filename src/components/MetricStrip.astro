@@ -3,7 +3,7 @@ import { impactMetrics } from '../data/metrics';
 ---
 
 <section class="section-pad-wide py-8 md:py-10" aria-label="Impact metrics">
-  <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+  <ul class="metric-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
     {
       impactMetrics.map((m, i) => (
         <li class="metric-card reveal" data-reveal style={`transition-delay: ${i * 50}ms`}>

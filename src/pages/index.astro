@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import HomeTabs from '../components/HomeTabs.astro';
 import MetricStrip from '../components/MetricStrip.astro';
 import WorkCard from '../components/WorkCard.astro';
 import ReliabilitySection from '../components/ReliabilitySection.astro';
@@ -16,153 +17,168 @@ import { partnerLogos } from '../data/logos';
 const workCards = caseStudies.filter((c) => c.slug !== 'reliability');
 ---
 
-<BaseLayout>
+<BaseLayout home>
   <Nav />
+  <HomeTabs />
   <main>
-    <section class="section-pad-wide pt-12 md:pt-16">
-      <div class="grid items-center gap-10 lg:grid-cols-[260px_1fr] lg:gap-16">
-        <figure class="reveal mx-auto w-full max-w-[240px] lg:mx-0" data-reveal>
-          <img
-            src={site.photo}
-            alt={`Portrait of ${site.name}`}
-            width={800}
-            height={800}
-            class="hero-photo aspect-square w-full rounded-2xl border border-border object-cover shadow-sm"
-            loading="eager"
-          />
-        </figure>
-        <div class="reveal max-w-3xl" data-reveal>
-          <p class="eyebrow">
-            {site.role} · {site.company} · {site.location}
-          </p>
-          <h1 class="mt-4 text-4xl font-semibold leading-[1.12] tracking-tight md:text-5xl">
-            {site.heroTitle}
-          </h1>
-          <p class="mt-5 text-lg leading-relaxed text-muted">{site.heroSubtitle}</p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a href={site.resumePage} class="btn-primary">View resume</a>
-            <a href="/#work" class="btn-secondary">Selected work</a>
-            <a href={`mailto:${site.email}`} class="btn-secondary">Email</a>
+    <div id="panel-home" class="home-panel is-active" data-home-panel="home" role="tabpanel" aria-labelledby="tab-home">
+      <section class="section-pad-wide pt-12 md:pt-16">
+        <div class="hero-grid grid items-center gap-10 lg:grid-cols-[260px_1fr] lg:gap-16">
+          <figure class="hero-figure reveal mx-auto w-full max-w-[240px] lg:mx-0" data-reveal>
+            <img
+              src={site.photo}
+              alt={`Portrait of ${site.name}`}
+              width={800}
+              height={800}
+              class="hero-photo aspect-square w-full rounded-2xl border border-border object-cover shadow-sm"
+              loading="eager"
+            />
+          </figure>
+          <div class="hero-body reveal max-w-3xl" data-reveal>
+            <p class="eyebrow">
+              {site.role} · {site.company} · {site.location}
+            </p>
+            <h1 class="hero-title mt-4 text-4xl font-semibold leading-[1.12] tracking-tight md:text-5xl">
+              {site.heroTitle}
+            </h1>
+            <p class="hero-copy mt-5 text-lg leading-relaxed text-muted">{site.heroSubtitle}</p>
+            <div class="hero-actions mt-8 flex flex-wrap gap-3">
+              <a href={site.resumePage} class="btn-primary">View resume</a>
+              <a href="/#work" class="btn-secondary">Selected work</a>
+              <a href={`mailto:${site.email}`} class="btn-secondary">Email</a>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="reveal mt-12" data-reveal>
-        <p class="eyebrow mb-4">Systems and issuers</p>
-        <ul class="flex flex-wrap gap-2">
+        <div class="reveal mt-12" data-reveal>
+          <p class="eyebrow mb-4">Systems and issuers</p>
+          <ul class="partner-logos flex flex-wrap gap-2">
+            {
+              partnerLogos.map((name) => (
+                <li class="logo-chip">
+                  <BrandLogo name={name} size={22} />
+                  <span>{name === 'payu' ? 'PayU' : name === 'wibmo' ? 'Wibmo' : name === 'icici' ? 'ICICI' : name === 'hdfc' ? 'HDFC' : name === 'axis' ? 'Axis' : 'RuPay'}</span>
+                </li>
+              ))
+            }
+            <li class="logo-chip">Tridentity</li>
+          </ul>
+        </div>
+      </section>
+
+      <MetricStrip />
+    </div>
+
+    <div id="panel-work" class="home-panel" data-home-panel="work" role="tabpanel" aria-labelledby="tab-work">
+      <section id="work" class="section-pad-wide">
+        <div class="reveal" data-reveal>
+          <p class="eyebrow">Professional work</p>
+          <h2 class="heading-section mt-3">Selected work</h2>
+          <p class="section-lead">
+            High-level summaries of payment authentication, platform modernization, and routing work, with clear ownership on each project.
+          </p>
+        </div>
+        <div class="mt-8 grid gap-4 md:grid-cols-2">
+          {workCards.map((study, i) => <WorkCard study={study} featured={i === 0} />)}
+        </div>
+      </section>
+    </div>
+
+    <div id="panel-reliability" class="home-panel" data-home-panel="reliability" role="tabpanel" aria-labelledby="tab-reliability">
+      <ReliabilitySection />
+    </div>
+
+    <div id="panel-experience" class="home-panel" data-home-panel="experience" role="tabpanel" aria-labelledby="tab-experience">
+      <section id="experience" class="section-pad-wide">
+        <p class="eyebrow reveal" data-reveal>Career</p>
+        <h2 class="heading-section mt-3 reveal" data-reveal>Experience</h2>
+        <ol class="mt-8 space-y-4">
           {
-            partnerLogos.map((name) => (
-              <li class="logo-chip">
-                <BrandLogo name={name} size={22} />
-                <span>{name === 'payu' ? 'PayU' : name === 'wibmo' ? 'Wibmo' : name === 'icici' ? 'ICICI' : name === 'hdfc' ? 'HDFC' : name === 'axis' ? 'Axis' : 'RuPay'}</span>
+            experience.map((job) => (
+              <li class="surface-card reveal grid gap-4 p-5 md:grid-cols-[220px_1fr] md:p-6" data-reveal>
+                <div class="flex items-start gap-3">
+                  <span class="mt-0.5 shrink-0">
+                    <BrandLogo name={job.logo} size={job.logo === 'payu' ? 28 : 48} />
+                  </span>
+                  <div>
+                    <p class="text-base font-medium">{job.role}</p>
+                    <p class="text-base text-muted">{job.org}</p>
+                    <p class="mt-1 font-mono text-xs text-muted">{job.period}</p>
+                  </div>
+                </div>
+                <ul class="list-disc space-y-2 pl-5 text-base text-muted">
+                  {job.highlights.map((h) => <li>{h}</li>)}
+                </ul>
               </li>
             ))
           }
-          <li class="logo-chip">Tridentity</li>
-        </ul>
-      </div>
-    </section>
+        </ol>
+      </section>
 
-    <MetricStrip />
-
-    <section id="work" class="section-pad-wide">
-      <div class="reveal" data-reveal>
-        <p class="eyebrow">Professional work</p>
-        <h2 class="heading-section mt-3">Selected work</h2>
-        <p class="section-lead">
-          High-level summaries of payment authentication, platform modernization, and routing work, with clear ownership on each project.
-        </p>
-      </div>
-      <div class="mt-8 grid gap-4 md:grid-cols-2">
-        {workCards.map((study, i) => <WorkCard study={study} featured={i === 0} />)}
-      </div>
-    </section>
-
-    <ReliabilitySection />
-
-    <section id="experience" class="section-pad-wide">
-      <p class="eyebrow reveal" data-reveal>Career</p>
-      <h2 class="heading-section mt-3 reveal" data-reveal>Experience</h2>
-      <ol class="mt-8 space-y-4">
-        {
-          experience.map((job) => (
-            <li class="surface-card reveal grid gap-4 p-5 md:grid-cols-[220px_1fr] md:p-6" data-reveal>
-              <div class="flex items-start gap-3">
-                <span class="mt-0.5 shrink-0">
-                  <BrandLogo name={job.logo} size={job.logo === 'payu' ? 28 : 48} />
+      <section class="section-pad-wide">
+        <p class="eyebrow reveal" data-reveal>Recognition</p>
+        <h2 class="heading-section mt-3 reveal" data-reveal>Awards</h2>
+        <ul class="mt-8 grid gap-4 md:grid-cols-2">
+          {
+            awards.map((a) => (
+              <li class="surface-card reveal flex gap-4 p-6" data-reveal>
+                <span class="flex shrink-0 items-center gap-2">
+                  <BrandLogo name={a.logo} size={26} />
                 </span>
                 <div>
-                  <p class="text-base font-medium">{job.role}</p>
-                  <p class="text-base text-muted">{job.org}</p>
-                  <p class="mt-1 font-mono text-xs text-muted">{job.period}</p>
+                  <p class="text-lg font-medium">{a.title}</p>
+                  <p class="mt-2 text-base text-muted">{a.description}</p>
                 </div>
-              </div>
-              <ul class="list-disc space-y-2 pl-5 text-base text-muted">
-                {job.highlights.map((h) => <li>{h}</li>)}
-              </ul>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
 
-    <SkillsSection />
+    <div id="panel-skills" class="home-panel" data-home-panel="skills" role="tabpanel" aria-labelledby="tab-skills">
+      <SkillsSection />
+    </div>
 
-    <section class="section-pad-wide">
-      <p class="eyebrow reveal" data-reveal>Recognition</p>
-      <h2 class="heading-section mt-3 reveal" data-reveal>Awards</h2>
-      <ul class="mt-8 grid gap-4 md:grid-cols-2">
-        {
-          awards.map((a) => (
-            <li class="surface-card reveal flex gap-4 p-6" data-reveal>
-              <span class="flex shrink-0 items-center gap-2">
-                <BrandLogo name={a.logo} size={26} />
-              </span>
-              <div>
-                <p class="text-lg font-medium">{a.title}</p>
-                <p class="mt-2 text-base text-muted">{a.description}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <section class="section-pad-wide pb-4">
-      <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
-        <div>
-          <p class="eyebrow">Self projects</p>
-          <h2 class="heading-section mt-3">Lab</h2>
-          <p class="section-lead">
-            Earlier self projects from 2020–2022 in deep learning and computer vision, including IvLabs Variational-DL and Object-Detection.
-          </p>
+    <div id="panel-lab" class="home-panel" data-home-panel="lab" role="tabpanel" aria-labelledby="tab-lab">
+      <section id="lab" class="section-pad-wide pb-4">
+        <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+          <div>
+            <p class="eyebrow">Self projects</p>
+            <h2 class="heading-section mt-3">Lab</h2>
+            <p class="section-lead">
+              Earlier self projects from 2020–2022 in deep learning and computer vision, including IvLabs Variational-DL and Object-Detection.
+            </p>
+          </div>
+          <a href="/lab" class="text-sm font-medium text-link hover:underline">View lab</a>
         </div>
-        <a href="/lab" class="text-sm font-medium text-link hover:underline">View lab</a>
-      </div>
-      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
-        {
-          labProjects.filter((p) => p.featured).slice(0, 4).map((p) => (
-            <li class="surface-card reveal overflow-hidden" data-reveal>
-              {p.cover && (
-                <a href={`/lab/${p.slug}`} class="block">
-                  <img src={p.cover} alt="" class="project-cover project-cover-sm" loading="lazy" />
-                </a>
-              )}
-              <div class="p-5">
-                <div class="flex items-center gap-2">
-                  <BrandLogo name={p.logo} size={18} />
-                  <a href={`/lab/${p.slug}`} class="text-sm font-medium hover:underline">
-                    {p.title}
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {
+            labProjects.filter((p) => p.featured).slice(0, 4).map((p) => (
+              <li class="surface-card reveal overflow-hidden" data-reveal>
+                {p.cover && (
+                  <a href={`/lab/${p.slug}`} class="block">
+                    <img src={p.cover} alt="" class="project-cover project-cover-sm" loading="lazy" />
                   </a>
+                )}
+                <div class="p-5">
+                  <div class="flex items-center gap-2">
+                    <BrandLogo name={p.logo} size={18} />
+                    <a href={`/lab/${p.slug}`} class="text-sm font-medium hover:underline">
+                      {p.title}
+                    </a>
+                  </div>
+                  <p class="mt-1 font-mono text-xs text-muted">{p.created}</p>
+                  <p class="mt-2 text-sm text-muted">{p.description}</p>
                 </div>
-                <p class="mt-1 font-mono text-xs text-muted">{p.created}</p>
-                <p class="mt-2 text-sm text-muted">{p.description}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
   </main>
-  <Footer />
+  <div id="panel-contact" class="home-panel" data-home-panel="contact" role="tabpanel" aria-labelledby="tab-contact">
+    <Footer />
+  </div>
 </BaseLayout>

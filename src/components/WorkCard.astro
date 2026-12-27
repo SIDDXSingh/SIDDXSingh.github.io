@@ -37,7 +37,7 @@ const logos = [...new Set(study.stack.map((item) => stackLogo[item]).filter(Bool
   <ul class="mt-4 space-y-2 text-base text-muted">
     {study.highlights.map((item) => <li class="border-l border-border pl-3">{item}</li>)}
   </ul>
-  <div class="mt-4 flex flex-wrap items-center gap-2">
+  <div class="work-meta mt-4 flex flex-wrap items-center gap-2">
     {
       logos.slice(0, 4).map((name) => (
         <span class="logo-chip">

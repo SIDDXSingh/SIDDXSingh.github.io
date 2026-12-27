@@ -68,7 +68,7 @@ export const resume = {
     },
     {
       label: 'Backend and data',
-      value: 'REST APIs, microservices, multithreading, Apache Kafka, Redis, MySQL, Oracle, SQL Server, PostgreSQL',
+      value: 'REST APIs, microservices, multithreading, Apache Kafka, Redis, MySQL, Oracle, MSSQL, PostgreSQL',
     },
     {
       label: 'Testing and infrastructure',
