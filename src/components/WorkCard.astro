@@ -13,8 +13,9 @@ const logos = [...new Set(study.stack.map((item) => stackLogo[item]).filter(Bool
 ---
 
 <article
-  class:list={['surface-card work-card reveal overflow-hidden', featured && 'md:col-span-2']}
+  class:list={['surface-card work-card reveal overflow-hidden', featured && 'work-featured md:col-span-2']}
   data-reveal
+  data-project-category={['hdfc-netsafe', 'maximizer'].includes(study.slug) ? 'platforms' : 'authentication'}
   data-work-tags={study.tags.join(',')}
 >
   {
@@ -26,8 +27,8 @@ const logos = [...new Set(study.stack.map((item) => stackLogo[item]).filter(Bool
       </a>
     )
   }
-  <div class="p-5 md:p-6">
-  <p class="eyebrow">{study.era}</p>
+  <div class="work-content p-5 md:p-6">
+  <p class="eyebrow">{featured ? 'Featured project · Authentication' : study.era}</p>
   <h3 class="mt-2 text-xl font-semibold tracking-tight md:text-2xl">
     <a href={`/work/${study.slug}`} class="hover:underline">
       {study.title}
@@ -49,7 +50,7 @@ const logos = [...new Set(study.stack.map((item) => stackLogo[item]).filter(Bool
   </div>
   <a href={`/work/${study.slug}`} class="mt-5 inline-flex items-center gap-2 text-base font-semibold text-link hover:underline">
     View project
-    <span aria-hidden="true">→</span>
+    <span class="project-link-icon" aria-hidden="true">+</span>
   </a>
   </div>
 </article>

@@ -39,12 +39,17 @@ const contacts = [
   <div class="section-pad-wide">
     <div class="reveal" data-reveal>
       <p class="eyebrow">Contact</p>
-      <h2 class="heading-section mt-3">Let’s talk</h2>
+      <h2 class="heading-section mt-3">Let’s build something<br /><span class="accent-text">that matters.</span></h2>
       <p class="section-lead">
         Open to conversations about backend engineering, payment authentication, and distributed systems.
       </p>
     </div>
 
+    <div class="contact-action">
+      <a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
+      <button type="button" class="btn-secondary" data-copy-email={site.email}>Copy email</button>
+      <span class="copy-status" data-copy-status role="status"></span>
+    </div>
     <ul class="mt-10 grid gap-4 sm:grid-cols-2">
       {
         contacts.map((item) => (

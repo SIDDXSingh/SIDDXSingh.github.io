@@ -3,7 +3,7 @@ const TAB_IDS = ['home', 'work', 'reliability', 'experience', 'skills', 'lab', '
 
 type TabId = (typeof TAB_IDS)[number];
 
-const tabs = [...document.querySelectorAll<HTMLElement>('[data-home-tab]')];
+const tabs = [...document.querySelectorAll<HTMLElement>('.home-tab[data-home-tab]')];
 const panels = [...document.querySelectorAll<HTMLElement>('[data-home-panel]')];
 
 function isHomePage() {
@@ -64,9 +64,6 @@ function highlightTab(id: TabId) {
   tabs.forEach((tab) => {
     const active = tab.dataset.homeTab === id;
     tab.classList.toggle('is-active', active);
-    if (tab.hasAttribute('data-home-tab-link')) {
-      tab.setAttribute('aria-selected', String(active));
-    }
     if (active) {
       tab.setAttribute('aria-current', 'page');
     } else {

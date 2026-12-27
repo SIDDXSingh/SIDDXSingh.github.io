@@ -3,7 +3,7 @@ export type ExperienceItem = {
   role: string;
   period: string;
   location: string;
-  logo: 'payu' | 'vnit';
+  logo: 'payu';
   highlights: string[];
 };
 
@@ -34,15 +34,16 @@ export const experience: ExperienceItem[] = [
       'Bulk card-operations automation',
     ],
   },
-  {
-    org: 'Visvesvaraya National Institute of Technology (VNIT)',
-    role: 'B.Tech Civil Engineering',
-    period: 'July 2019 – July 2023',
-    location: 'Nagpur',
-    logo: 'vnit',
-    highlights: ['Bachelor of Technology'],
-  },
 ];
+
+export const education = {
+  org: 'Visvesvaraya National Institute of Technology (VNIT)',
+  degree: 'B.Tech Civil Engineering',
+  period: 'July 2019 – July 2023',
+  location: 'Nagpur',
+  logo: 'vnit' as const,
+  highlights: ['Bachelor of Technology'],
+};
 
 export const awards = [
   {

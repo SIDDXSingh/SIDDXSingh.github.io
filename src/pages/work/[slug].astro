@@ -17,7 +17,7 @@ const { study } = Astro.props;
 
 <BaseLayout title={study.title} description={study.tagline} path={`/work/${study.slug}`}>
   <Nav />
-  <main>
+  <main id="main-content">
     <CaseStudyDetail study={study} />
   </main>
   <Footer />

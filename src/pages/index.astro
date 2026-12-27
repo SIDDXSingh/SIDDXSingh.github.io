@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import PaymentFlow from '../components/PaymentFlow.astro';
 import MetricStrip from '../components/MetricStrip.astro';
 import WorkCard from '../components/WorkCard.astro';
 import ReliabilitySection from '../components/ReliabilitySection.astro';
@@ -9,7 +10,7 @@ import SkillsSection from '../components/SkillsSection.astro';
 import BrandLogo from '../components/BrandLogo.astro';
 import { site } from '../data/site';
 import { caseStudies } from '../data/caseStudies';
-import { experience, awards } from '../data/experience';
+import { experience, education, awards } from '../data/experience';
 import { labProjects } from '../data/lab';
 import { partnerLogos } from '../data/logos';
 
@@ -18,48 +19,31 @@ const workCards = caseStudies.filter((c) => c.slug !== 'reliability');
 
 <BaseLayout home>
   <Nav />
-  <main>
-    <div id="panel-home" class="home-panel is-active" data-home-panel="home" role="tabpanel" aria-labelledby="tab-home">
-      <section class="section-pad-wide pt-12 md:pt-16">
-        <div class="hero-grid grid items-center gap-10 lg:grid-cols-[260px_1fr] lg:gap-16">
-          <figure class="hero-figure reveal mx-auto w-full max-w-[240px] lg:mx-0" data-reveal>
-            <img
-              src={site.photo}
-              alt={`Portrait of ${site.name}`}
-              width={800}
-              height={800}
-              class="hero-photo aspect-square w-full rounded-2xl border border-border object-cover shadow-sm"
-              loading="eager"
-            />
-          </figure>
-          <div class="hero-body reveal max-w-3xl" data-reveal>
-            <p class="eyebrow">
-              {site.role} · {site.company} · {site.location}
-            </p>
-            <h1 class="hero-title mt-4 text-4xl font-semibold leading-[1.12] tracking-tight md:text-5xl">
-              {site.heroTitle}
-            </h1>
-            <p class="hero-copy mt-5 text-lg leading-relaxed text-muted">{site.heroSubtitle}</p>
-            <div class="hero-actions mt-8 flex flex-wrap gap-3">
-              <a href={site.resumePage} class="btn-primary">View resume</a>
-              <a href="/#work" class="btn-secondary">Selected work</a>
-              <a href={`mailto:${site.email}`} class="btn-secondary">Email</a>
+  <main id="main-content">
+    <div id="panel-home" class="home-panel is-active" data-home-panel="home">
+      <section class="hero-section section-pad-wide">
+        <div class="hero-layout">
+          <div class="hero-intro reveal" data-reveal>
+            <p class="eyebrow hero-eyebrow">Payment systems · Authentication · Reliability</p>
+            <h1 class="hero-headline">I build payment systems<br /><span>people can count on.</span></h1>
+            <p class="hero-description">I’m Siddharth. I build authentication and payment systems that hold up when it matters.</p>
+            <div class="hero-identity">
+              <img src={site.photo} alt={`Portrait of ${site.name}`} width="48" height="48" loading="eager" />
+              <div><strong>{site.role} at {site.company}</strong><span>{site.location}</span></div>
+            </div>
+            <div class="hero-cta">
+              <a href="/#work" class="btn-primary">Explore my work</a>
+              <a href={`mailto:${site.email}`} class="btn-secondary">Let’s talk</a>
             </div>
           </div>
+          <PaymentFlow />
         </div>
-
-        <div class="reveal mt-12" data-reveal>
-          <p class="eyebrow mb-4">Systems and issuers</p>
-          <ul class="partner-logos flex flex-wrap gap-2">
-            {
-              partnerLogos.map((name) => (
-                <li class="logo-chip">
-                  <BrandLogo name={name} size={22} />
-                  <span>{name === 'payu' ? 'PayU' : name === 'wibmo' ? 'Wibmo' : name === 'icici' ? 'ICICI' : name === 'hdfc' ? 'HDFC' : name === 'axis' ? 'Axis' : 'RuPay'}</span>
-                </li>
-              ))
-            }
-            <li class="logo-chip">Tridentity</li>
+        <div class="partner-row reveal" data-reveal>
+          <p class="eyebrow">Trusted across<br />payment ecosystems</p>
+          <ul class="partner-logos">
+            {partnerLogos.map((name) => (
+              <li><BrandLogo name={name} size={24} /><span>{name === 'payu' ? 'PayU' : name === 'wibmo' ? 'Wibmo' : name === 'icici' ? 'ICICI' : name === 'hdfc' ? 'HDFC' : name === 'axis' ? 'Axis' : 'RuPay'}</span></li>
+            ))}
           </ul>
         </div>
       </section>
@@ -67,26 +51,32 @@ const workCards = caseStudies.filter((c) => c.slug !== 'reliability');
       <MetricStrip />
     </div>
 
-    <div id="panel-work" class="home-panel" data-home-panel="work" role="tabpanel" aria-labelledby="tab-work">
+    <div id="panel-work" class="home-panel" data-home-panel="work">
       <section id="work" class="section-pad-wide">
         <div class="reveal" data-reveal>
           <p class="eyebrow">Professional work</p>
           <h2 class="heading-section mt-3">Selected work</h2>
           <p class="section-lead">
-            High-level summaries of payment authentication, platform modernization, and routing work, with clear ownership on each project.
+            From a biometric checkout to a 120M-record migration. A closer look at the systems I’ve helped build.
           </p>
         </div>
-        <div class="mt-8 grid gap-4 md:grid-cols-2">
+        <div class="work-toolbar" data-work-filters role="group" aria-label="Filter projects">
+          <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">All work <span>{workCards.length}</span></button>
+          <button type="button" class="filter-button" data-filter="authentication" aria-pressed="false">Authentication</button>
+          <button type="button" class="filter-button" data-filter="platforms" aria-pressed="false">Platforms & routing</button>
+        </div>
+        <p class="sr-only" data-filter-status aria-live="polite"></p>
+        <div class="work-grid mt-8 grid gap-5 md:grid-cols-2">
           {workCards.map((study, i) => <WorkCard study={study} featured={i === 0} />)}
         </div>
       </section>
     </div>
 
-    <div id="panel-reliability" class="home-panel" data-home-panel="reliability" role="tabpanel" aria-labelledby="tab-reliability">
+    <div id="panel-reliability" class="home-panel" data-home-panel="reliability">
       <ReliabilitySection />
     </div>
 
-    <div id="panel-experience" class="home-panel" data-home-panel="experience" role="tabpanel" aria-labelledby="tab-experience">
+    <div id="panel-experience" class="home-panel" data-home-panel="experience">
       <section id="experience" class="section-pad-wide">
         <p class="eyebrow reveal" data-reveal>Career</p>
         <h2 class="heading-section mt-3 reveal" data-reveal>Experience</h2>
@@ -113,6 +103,24 @@ const workCards = caseStudies.filter((c) => c.slug !== 'reliability');
         </ol>
       </section>
 
+      <section id="education" class="section-pad-wide">
+        <p class="eyebrow reveal" data-reveal>Education</p>
+        <h2 class="heading-section mt-3 reveal" data-reveal>Education</h2>
+        <article class="education-entry reveal mt-8 flex flex-col gap-5 md:flex-row md:items-start md:justify-between" data-reveal>
+          <div class="flex items-start gap-4">
+            <span class="shrink-0"><BrandLogo name={education.logo} size={48} /></span>
+            <div>
+              <h3 class="text-xl font-semibold tracking-tight">{education.degree}</h3>
+              <p class="mt-1 text-base text-muted">{education.org}</p>
+              <ul class="mt-3 list-disc pl-5 text-base text-muted">
+                {education.highlights.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+          <p class="font-mono text-sm text-muted md:text-right">{education.period}<br />{education.location}</p>
+        </article>
+      </section>
+
       <section class="section-pad-wide">
         <p class="eyebrow reveal" data-reveal>Recognition</p>
         <h2 class="heading-section mt-3 reveal" data-reveal>Awards</h2>
@@ -134,11 +142,11 @@ const workCards = caseStudies.filter((c) => c.slug !== 'reliability');
       </section>
     </div>
 
-    <div id="panel-skills" class="home-panel" data-home-panel="skills" role="tabpanel" aria-labelledby="tab-skills">
+    <div id="panel-skills" class="home-panel" data-home-panel="skills">
       <SkillsSection />
     </div>
 
-    <div id="panel-lab" class="home-panel" data-home-panel="lab" role="tabpanel" aria-labelledby="tab-lab">
+    <div id="panel-lab" class="home-panel" data-home-panel="lab">
       <section id="lab" class="section-pad-wide pb-4">
         <div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
           <div>
@@ -176,7 +184,7 @@ const workCards = caseStudies.filter((c) => c.slug !== 'reliability');
       </section>
     </div>
   </main>
-  <div id="panel-contact" class="home-panel" data-home-panel="contact" role="tabpanel" aria-labelledby="tab-contact">
+  <div id="panel-contact" class="home-panel" data-home-panel="contact">
     <Footer />
   </div>
 </BaseLayout>

@@ -17,7 +17,7 @@ const { project } = Astro.props;
 
 <BaseLayout title={project.title} description={project.description} path={`/lab/${project.slug}`}>
   <Nav />
-  <main class="section-pad-wide page-header">
+  <main id="main-content" class="section-pad-wide page-header">
     <a href="/lab" class="link-back">← Lab</a>
     <div class="mt-8 flex items-center gap-2">
       <BrandLogo name={project.logo} size={22} />

@@ -20,37 +20,15 @@ const marqueeTwo = [...rowTwo, ...rowTwo];
     </p>
   </div>
 
-  <div class="skill-marquees reveal mt-10 space-y-3" data-reveal aria-hidden="true">
-    <div class="skill-marquee">
-      <div class="skill-marquee-track">
-        {
-          marqueeOne.map((item) => (
-            <span class="logo-chip logo-chip-lg shrink-0">
-              {item.logo && item.logo in logos && <BrandLogo name={item.logo as LogoKey} size={22} />}
-              {item.name}
-            </span>
-          ))
-        }
-      </div>
-    </div>
-    <div class="skill-marquee">
-      <div class="skill-marquee-track skill-marquee-track-reverse">
-        {
-          marqueeTwo.map((item) => (
-            <span class="logo-chip logo-chip-lg shrink-0">
-              {item.logo && item.logo in logos && <BrandLogo name={item.logo as LogoKey} size={22} />}
-              {item.name}
-            </span>
-          ))
-        }
-      </div>
-    </div>
+  <div class="skill-search-wrap">
+    <label for="skill-search" class="eyebrow">Find a skill</label>
+    <input id="skill-search" type="search" placeholder="Try Java, Kafka, or authentication…" autocomplete="off" />
+    <p class="skill-search-status" data-skill-status role="status"></p>
   </div>
-
   <div class="mt-10 space-y-12">
     {
       skillGroups.map((group) => (
-        <div class="reveal" data-reveal>
+        <div class="reveal" data-reveal data-skill-group>
           <h3 class="text-lg font-semibold tracking-tight">{group.title}</h3>
           <ul class="mt-5 grid gap-4 sm:grid-cols-2">
             {group.items.map((item) => (
@@ -59,6 +37,7 @@ const marqueeTwo = [...rowTwo, ...rowTwo];
                   type="button"
                   class="skill-card surface-card flex h-full w-full flex-col items-start p-5 text-left md:p-6"
                   data-skill-card={item.name}
+                  aria-pressed="false"
                 >
                   <span class="flex items-center gap-3">
                     {item.logo && item.logo in logos && <BrandLogo name={item.logo as LogoKey} size={28} />}

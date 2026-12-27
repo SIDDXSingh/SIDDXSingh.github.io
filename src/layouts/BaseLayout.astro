@@ -52,16 +52,15 @@ const fullTitle = title === site.name ? `${site.name} · ${site.role} at ${site.
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111114" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)" />
     <title>{fullTitle}</title>
     <script is:inline>
       (function () {
         try {
           const stored = localStorage.getItem('theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
           document.documentElement.classList.add('js');
-          if (stored === 'dark' || (!stored && prefersDark)) {
+          if (stored !== 'light') {
             document.documentElement.classList.add('dark');
           }
         } catch (_) {}
@@ -72,9 +71,12 @@ const fullTitle = title === site.name ? `${site.name} · ${site.role} at ${site.
     class:list={['min-h-screen antialiased', home && 'is-home', 'has-mobile-tabs']}
     data-home-tab={mobileTab}
   >
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="reading-progress" aria-hidden="true"></div>
     <slot />
     <HomeTabs activeTab={mobileTab} isHome={home} />
     <script>
+      import '../scripts/interactions.ts';
       import '../scripts/theme.ts';
       import '../scripts/counters.ts';
       import '../scripts/reveal.ts';
