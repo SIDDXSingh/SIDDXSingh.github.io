@@ -14,6 +14,9 @@ export type CaseStudy = {
   flow?: string[];
   outcomes: string[];
   note?: string;
+  cover?: string;
+  images?: { src: string; alt: string; caption: string }[];
+  imageSource?: { label: string; href: string };
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -59,6 +62,22 @@ export const caseStudies: CaseStudy[] = [
       'Biometric authentication on production issuer rails',
       'OTP fallback kept for incomplete biometric journeys',
       'Issuer support extended across participating banks',
+    ],
+    cover: '/projects/flashpay/educate.png',
+    imageSource: {
+      label: 'PayU FlashPay iOS documentation',
+      href: 'https://docs.payu.in/docs/3ds-20-flashpay-coupled-flow-ios-integration',
+    },
+    images: [
+      { src: '/projects/flashpay/checkout.png', alt: 'FlashPay checkout with saved cards', caption: 'Checkout with saved payment options' },
+      { src: '/projects/flashpay/card.png', alt: 'Eligible Axis Bank card selected for FlashPay', caption: 'Eligible card selected for payment' },
+      { src: '/projects/flashpay/otp.png', alt: 'OTP screen with FlashPay biometric opt-in', caption: 'First payment uses OTP and offers biometric setup' },
+      { src: '/projects/flashpay/biometric.png', alt: 'FlashPay biometric enrollment prompt', caption: 'Customer can set up fingerprint or Face ID' },
+      { src: '/projects/flashpay/faceid.png', alt: 'Face ID prompt during FlashPay setup', caption: 'Device biometric is captured on the phone' },
+      { src: '/projects/flashpay/device-setup.png', alt: 'FlashPay biometric setup in progress', caption: 'Biometric setup and mobile verification' },
+      { src: '/projects/flashpay/device-success.png', alt: 'FlashPay setup completed', caption: 'Registration complete for later biometric payments' },
+      { src: '/projects/flashpay/educate.png', alt: 'Returning FlashPay payment with Face ID or fingerprint', caption: 'Later payments can be approved with Face ID or fingerprint' },
+      { src: '/projects/flashpay/success.png', alt: 'FlashPay payment success screen', caption: 'Payment completes after successful authentication' },
     ],
   },
   {

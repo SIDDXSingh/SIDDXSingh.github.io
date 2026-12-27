@@ -9,7 +9,7 @@ interface Props {
 
 const { name, size = 22, class: className } = Astro.props;
 const logo = logos[name];
-const width = logo.wide ? Math.round(size * (name === 'wibmo' ? 5.4 : 1.9)) : size;
+const width = logo.wide ? Math.round(size * (name === 'wibmo' ? 5.4 : name === 'mysql' || name === 'oracle' ? 2.4 : 1.9)) : size;
 ---
 
 <span class:list={['logo-well', logo.wide && 'logo-well-wide', name === 'wibmo' && 'logo-well-dark']}>

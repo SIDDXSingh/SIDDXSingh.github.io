@@ -37,7 +37,7 @@ export const skillGroups = [
       { name: 'Apache Kafka', detail: 'Audit events, asynchronous updates, and recovery support.', logo: 'kafka' },
       { name: 'Redis', detail: 'Short-lived authentication state and session support.', logo: 'redis' },
       { name: 'MySQL', detail: 'Relational persistence for issuer and platform services.', logo: 'mysql' },
-      { name: 'Oracle', detail: 'Additional issuer persistence alongside MySQL.' },
+      { name: 'Oracle', detail: 'Additional issuer persistence alongside MySQL.', logo: 'oracle' },
       { name: 'SQL Server', detail: 'Legacy platform database used before migration.' },
       { name: 'PostgreSQL', detail: 'Relational store used across backend services.', logo: 'postgres' },
       { name: 'MongoDB', detail: 'Document store listed in the working stack.', logo: 'mongo' },

@@ -13,10 +13,20 @@ const logos = [...new Set(study.stack.map((item) => stackLogo[item]).filter(Bool
 ---
 
 <article
-  class:list={['surface-card work-card reveal p-5 md:p-6', featured && 'md:col-span-2']}
+  class:list={['surface-card work-card reveal overflow-hidden', featured && 'md:col-span-2']}
   data-reveal
   data-work-tags={study.tags.join(',')}
 >
+  {
+    study.images && study.images.length > 0 && (
+      <a href={`/work/${study.slug}`} class="flashpay-strip" aria-label={`${study.title} screens`}>
+        {study.images.slice(0, featured ? 5 : 3).map((image) => (
+          <img src={image.src} alt={image.alt} loading="lazy" />
+        ))}
+      </a>
+    )
+  }
+  <div class="p-5 md:p-6">
   <p class="eyebrow">{study.era}</p>
   <h3 class="mt-2 text-xl font-semibold tracking-tight md:text-2xl">
     <a href={`/work/${study.slug}`} class="hover:underline">
@@ -41,4 +51,5 @@ const logos = [...new Set(study.stack.map((item) => stackLogo[item]).filter(Bool
     View project
     <span aria-hidden="true">→</span>
   </a>
+  </div>
 </article>

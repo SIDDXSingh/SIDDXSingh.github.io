@@ -1,6 +1,24 @@
 # Siddharth Singh — Portfolio
 
-Personal portfolio site for Siddharth Singh (Software Engineer, PayU). Built with Astro, TypeScript, and Tailwind CSS.
+Software Engineer at PayU in Bengaluru. This repository is the source for my portfolio site.
+
+**Live site:** [https://siddxsingh.github.io](https://siddxsingh.github.io)
+
+The site covers:
+
+- Issuer authentication and payment work, written at a high level
+- Reliability, migrations, and production ownership
+- A readable resume with PDF download
+- Earlier lab projects from 2020–2022
+
+## Open the site
+
+| Page | Link |
+| --- | --- |
+| Home | [siddxsingh.github.io](https://siddxsingh.github.io) |
+| Resume | [siddxsingh.github.io/resume](https://siddxsingh.github.io/resume) |
+| Lab | [siddxsingh.github.io/lab](https://siddxsingh.github.io/lab) |
+| FlashPay | [siddxsingh.github.io/work/flashpay](https://siddxsingh.github.io/work/flashpay) |
 
 ## Develop
 
@@ -16,18 +34,4 @@ npm run build
 npm run preview
 ```
 
-## Deploy to GitHub Pages
-
-One-time setup on GitHub (logged in as `SIDDXSingh`):
-
-1. Create a **public** repository named exactly `SIDDXSingh.github.io`.
-2. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Push this project:
-
-```bash
-cd /Users/siddxsingh/portfolio
-git remote add origin https://github.com/SIDDXSingh/SIDDXSingh.github.io.git   # if not added
-git push -u origin main
-```
-
-After the `Deploy to GitHub Pages` workflow finishes, the site is live at [https://siddxsingh.github.io](https://siddxsingh.github.io).
+Pushes to `main` deploy automatically to GitHub Pages.

@@ -37,6 +37,35 @@ const next = index < caseStudies.length - 1 ? caseStudies[index + 1] : null;
     {study.highlights.map((item) => <li class="surface-card p-5 text-base leading-relaxed">{item}</li>)}
   </ul>
 
+  {
+    study.images && study.images.length > 0 && (
+      <section class="mt-12">
+        <h2 class="heading-section">Public product screens</h2>
+        <p class="mt-3 max-w-3xl text-base leading-relaxed text-muted">
+          These screens are from PayU’s public FlashPay documentation and show the customer journey.
+          {study.imageSource && (
+            <>
+              {' '}
+              Source:{' '}
+              <a href={study.imageSource.href} class="link-inline" target="_blank" rel="noopener noreferrer">
+                {study.imageSource.label}
+              </a>
+              .
+            </>
+          )}
+        </p>
+        <ul class="flashpay-gallery mt-6">
+          {study.images.map((image) => (
+            <li class="surface-card overflow-hidden">
+              <img src={image.src} alt={image.alt} class="flashpay-screen" loading="lazy" />
+              <p class="px-4 py-3 text-sm text-muted">{image.caption}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
   <section class="mt-12">
     <h2 class="heading-section">Context</h2>
     <ul class="mt-4 space-y-3 text-base leading-relaxed text-muted">
