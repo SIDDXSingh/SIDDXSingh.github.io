@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import BrandLogo from '../components/BrandLogo.astro';
+import { site } from '../data/site';
+import { resume } from '../data/resume';
+---
+
+<BaseLayout title="Resume" description={`Resume of ${site.name}, ${site.role} at ${site.company}.`} path="/resume">
+  <Nav />
+  <main class="section-pad-wide page-header">
+    <div class="resume-toolbar surface-card flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+      <div>
+        <p class="eyebrow">Resume</p>
+        <h1 class="heading-page mt-3">{site.name}</h1>
+        <p class="mt-3 max-w-2xl text-base text-muted md:text-lg">
+          {site.role} at {site.company}. A high-level resume is below. Download the PDF if you want a copy.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={site.resumePath} class="btn-primary" download>Download PDF</a>
+        <a href={`mailto:${site.email}`} class="btn-secondary">Email</a>
+      </div>
+    </div>
+
+    <article class="resume-sheet surface-card mt-8 p-6 md:p-10">
+      <header class="border-b border-border pb-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <BrandLogo name="payu" size={28} />
+          <p class="text-sm font-medium text-muted">{site.role} · {site.company}</p>
+        </div>
+        <h2 class="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">{site.name}</h2>
+        <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted md:text-base">
+          <a class="link-inline" href={`mailto:${site.email}`}>{site.email}</a>
+          <a class="link-inline" href={site.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/siddxsingh</a>
+          <a class="link-inline" href={site.github} target="_blank" rel="noopener noreferrer">github.com/SIDDXSingh</a>
+        </p>
+      </header>
+
+      <section class="mt-8">
+        <h3 class="resume-heading">Summary</h3>
+        <p class="mt-3 text-base leading-relaxed text-[color:var(--color-text)] md:text-lg">{resume.summary}</p>
+      </section>
+
+      <section class="mt-10">
+        <h3 class="resume-heading">Experience</h3>
+        <div class="mt-6 space-y-10">
+          {
+            resume.experience.map((job) => (
+              <div>
+                <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <p class="text-lg font-semibold">{job.org}</p>
+                  <p class="text-sm text-muted">{job.location}</p>
+                </div>
+                <div class="mt-1 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <p class="text-base font-medium">{job.role}</p>
+                  <p class="font-mono text-sm text-muted">{job.period}</p>
+                </div>
+                {job.groups.map((group) => (
+                  <div class="mt-5">
+                    <p class="text-base font-semibold">{group.title}</p>
+                    <ul class="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted">
+                      {group.bullets.map((bullet) => <li>{bullet}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="mt-10">
+        <h3 class="resume-heading">Education</h3>
+        <div class="mt-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <p class="text-lg font-semibold">{resume.education.school}</p>
+          <p class="text-sm text-muted">{resume.education.location}</p>
+        </div>
+        <div class="mt-1 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <p class="text-base">{resume.education.degree}</p>
+          <p class="font-mono text-sm text-muted">{resume.education.period}</p>
+        </div>
+      </section>
+
+      <section class="mt-10">
+        <h3 class="resume-heading">Skills</h3>
+        <dl class="mt-4 space-y-4">
+          {
+            resume.skills.map((item) => (
+              <div>
+                <dt class="text-sm font-semibold uppercase tracking-[0.08em] text-muted">{item.label}</dt>
+                <dd class="mt-1 text-base leading-relaxed">{item.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section class="mt-10">
+        <h3 class="resume-heading">Achievements</h3>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed">
+          {resume.achievements.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+    </article>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={site.resumePath} class="btn-primary" download>Download PDF</a>
+      <a href="/#contact" class="btn-secondary">Contact</a>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -3,6 +3,7 @@ export type ExperienceItem = {
   role: string;
   period: string;
   location: string;
+  logo: 'payu' | 'vnit';
   highlights: string[];
 };
 
@@ -12,11 +13,12 @@ export const experience: ExperienceItem[] = [
     role: 'Software Engineer',
     period: 'July 2025 – Present',
     location: 'Bengaluru',
+    logo: 'payu',
     highlights: [
-      'Lead ICICI engineering pod in Wibmo ACS; mentor two junior engineers',
-      'FlashPay, WebAuthn passkeys, RuPay, HDFC Kavach, ICICI iMobile design and integration',
-      '95M+ ICICI migration utility; NetSafe modernization and 120M+ record migration',
-      'Load testing, Karate automation, Grafana/Kibana observability',
+      'Lead ICICI engineering work in Wibmo ACS; mentor two junior engineers',
+      'FlashPay, passkeys, RuPay, and bank-app approval design and integration',
+      '95M+ ICICI migration; NetSafe modernization and 120M+ record migration',
+      'Load testing, API automation, and production observability',
     ],
   },
   {
@@ -24,11 +26,12 @@ export const experience: ExperienceItem[] = [
     role: 'Associate Software Engineer',
     period: 'July 2023 – July 2025',
     location: 'Bengaluru',
+    logo: 'payu',
     highlights: [
-      'Maximizer payment routing engine and admin microservices',
-      'Kafka audit pipeline (500K+ daily events)',
-      '20+ ACS external API integrations',
-      'Bulk card operations automation with Vert.x and React',
+      'Maximizer payment routing engine and admin services',
+      'Audit pipeline for 500K+ daily events',
+      'Issuer authentication API integrations',
+      'Bulk card-operations automation',
     ],
   },
   {
@@ -36,6 +39,7 @@ export const experience: ExperienceItem[] = [
     role: 'B.Tech Civil Engineering',
     period: 'July 2019 – July 2023',
     location: 'Nagpur',
+    logo: 'vnit',
     highlights: ['Bachelor of Technology'],
   },
 ];
@@ -44,9 +48,11 @@ export const awards = [
   {
     title: 'Extra Miles Award — HDFC NetSafe',
     description: 'Zero-downtime migration of 120M+ transaction records and platform modernization.',
+    logo: 'payu' as const,
   },
   {
     title: 'Extra Miles Award — HDFC Kavach',
     description: 'Design and integration of in-app payment approvals on ACS.',
+    logo: 'payu' as const,
   },
 ] as const;

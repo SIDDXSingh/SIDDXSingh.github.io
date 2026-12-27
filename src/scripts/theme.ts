@@ -3,12 +3,12 @@ const root = document.documentElement;
 
 function setLabel() {
   if (!btn) return;
-  btn.textContent = root.classList.contains('light') ? 'Dark' : 'Light';
+  btn.textContent = root.classList.contains('dark') ? 'Light' : 'Dark';
 }
 
 btn?.addEventListener('click', () => {
-  root.classList.toggle('light');
-  const mode = root.classList.contains('light') ? 'light' : 'dark';
+  root.classList.toggle('dark');
+  const mode = root.classList.contains('dark') ? 'dark' : 'light';
   try {
     localStorage.setItem('theme', mode);
   } catch (_) {}

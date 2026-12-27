@@ -2,53 +2,84 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { labProjects, labCompact } from '../data/lab';
+import BrandLogo from '../components/BrandLogo.astro';
+import { labProjects } from '../data/lab';
+
+const featured = labProjects.filter((p) => p.featured);
+const more = labProjects.filter((p) => !p.featured);
 ---
 
-<BaseLayout title="Lab" description="Machine learning and computer vision experiments from college and early projects." path="/lab">
+<BaseLayout title="Lab" description="Machine learning, generative models, and computer vision projects with evaluation images." path="/lab">
   <Nav />
-  <main class="section-pad pt-28">
-    <a href="/" class="text-sm text-muted hover:text-accent">← Home</a>
-    <h1 class="font-display mt-6 text-4xl font-medium">Lab</h1>
-    <p class="mt-4 max-w-2xl text-muted leading-relaxed">
-      Autoencoders, classifiers, and OpenCV projects from college. These are learning experiments, not production systems — kept short so production payment work stays in focus.
+  <main class="section-pad-wide page-header">
+    <a href="/" class="link-back">← Home</a>
+    <h1 class="heading-page mt-8">Lab</h1>
+    <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-muted">
+      Earlier self projects from 2020–2022 in deep learning and computer vision, including IvLabs Variational-DL and Object-Detection. Dates are the first public GitHub commits. Evaluation images and metrics come from the project repositories.
     </p>
 
-    <ul class="mt-12 grid gap-6 md:grid-cols-2">
-      {
-        labProjects.map((p) => (
-          <li class="card-hover rounded-2xl border border-subtle bg-surface p-6">
-            <a
-              href={p.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-display text-xl font-medium hover:text-accent"
-            >
-              {p.title}
-            </a>
-            <p class="mt-3 text-sm text-muted">{p.description}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <section class="mt-12" aria-labelledby="lab-featured">
+      <h2 id="lab-featured" class="eyebrow mb-4">Featured</h2>
+      <ul class="grid gap-5 md:grid-cols-2">
+        {
+          featured.map((p) => (
+            <li class="surface-card reveal overflow-hidden" data-reveal>
+              {p.cover && (
+                <a href={`/lab/${p.slug}`} class="block">
+                  <img src={p.cover} alt="" class="project-cover" loading="lazy" />
+                </a>
+              )}
+              <div class="p-5">
+                <div class="flex items-center gap-2">
+                  <BrandLogo name={p.logo} size={18} />
+                  <a href={`/lab/${p.slug}`} class="text-[15px] font-medium hover:underline">
+                    {p.title}
+                  </a>
+                </div>
+                <p class="mt-1 font-mono text-xs text-muted">{p.created}</p>
+                <p class="mt-2 text-sm leading-relaxed text-muted">{p.description}</p>
+                {p.metrics && (
+                  <ul class="mt-3 flex flex-wrap gap-2">
+                    {p.metrics.map((m) => (
+                      <li class="logo-chip">{m.label}: {m.value}</li>
+                    ))}
+                  </ul>
+                )}
+                <div class="mt-4 flex flex-wrap gap-3 text-sm">
+                  <a href={`/lab/${p.slug}`} class="font-medium text-link hover:underline">Details</a>
+                  <a href={p.href} target="_blank" rel="noopener noreferrer" class="text-muted hover:underline">GitHub ↗</a>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
 
-    <h2 class="font-display mt-16 text-2xl">More vision experiments</h2>
-    <ul class="mt-6 flex flex-wrap gap-3">
-      {
-        labCompact.map((p) => (
-          <li>
-            <a
-              href={p.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="rounded-full border border-subtle px-4 py-2 text-sm text-muted hover:border-[color:var(--color-accent)] hover:text-accent transition-colors"
-            >
-              {p.title}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <section class="mt-12" aria-labelledby="lab-more">
+      <h2 id="lab-more" class="eyebrow mb-4">More vision work</h2>
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {
+          more.map((p) => (
+            <li class="surface-card reveal overflow-hidden" data-reveal>
+              {p.cover && (
+                <a href={`/lab/${p.slug}`} class="block">
+                  <img src={p.cover} alt="" class="project-cover project-cover-sm" loading="lazy" />
+                </a>
+              )}
+              <div class="p-4">
+                <a href={`/lab/${p.slug}`} class="flex items-center gap-2 text-sm font-medium hover:underline">
+                  <BrandLogo name={p.logo} size={16} />
+                  {p.title}
+                </a>
+                <p class="mt-1 font-mono text-xs text-muted">{p.created}</p>
+                <p class="mt-2 text-sm text-muted">{p.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
   </main>
   <Footer />
 </BaseLayout>

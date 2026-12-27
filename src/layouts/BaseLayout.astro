@@ -41,20 +41,23 @@ const fullTitle = title === site.name ? `${site.name} · ${site.role} at ${site.
       (function () {
         try {
           const stored = localStorage.getItem('theme');
-          const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-          if (stored === 'light' || (!stored && prefersLight)) {
-            document.documentElement.classList.add('light');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.add('js');
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
           }
         } catch (_) {}
       })();
     </script>
   </head>
-  <body class="min-h-screen grain">
+  <body class="min-h-screen antialiased">
     <slot />
     <script>
       import '../scripts/theme.ts';
       import '../scripts/counters.ts';
-      import '../scripts/journey.ts';
+      import '../scripts/reveal.ts';
+      import '../scripts/nav.ts';
+      import '../scripts/skills.ts';
     </script>
   </body>
 </html>

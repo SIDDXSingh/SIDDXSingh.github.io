@@ -7,13 +7,14 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/siddxsingh',
   github: 'https://github.com/SIDDXSingh',
   resumePath: '/Siddharth-Singh-Resume.pdf',
+  resumePage: '/resume',
   photo: '/photo.jpg',
   url: 'https://siddxsingh.github.io',
   heroTitle: 'I build the authentication and payment systems people use at checkout.',
   heroSubtitle:
-    'Software Engineer at PayU. I lead the ICICI engineering pod in Wibmo ACS and work on FlashPay, passkeys, in-app bank approvals, routing, and high-volume reliability.',
+    'Software Engineer at PayU in Bengaluru. I lead ICICI engineering work in Wibmo ACS and build issuer authentication, payment routing, and high-volume reliability for banks including ICICI, HDFC, and Axis.',
   summary:
-    'Backend engineer with 3+ years at PayU building Java and Spring Boot services for card authentication, payment routing, large-scale migrations, and production reliability across issuer banks including ICICI, HDFC, and Axis.',
+    'Backend engineer with 3+ years at PayU. I design and ship Java and Spring Boot services for card authentication, payment routing, large-scale migrations, and production reliability across ICICI, HDFC, and Axis.',
 } as const;
 
 export const navLinks = [

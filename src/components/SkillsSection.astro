@@ -1,0 +1,76 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { skillGroups, skillMarquee } from '../data/skills';
+import type { LogoKey } from '../data/logos';
+import { logos } from '../data/logos';
+
+const midpoint = Math.ceil(skillMarquee.length / 2);
+const rowOne = skillMarquee.slice(0, midpoint);
+const rowTwo = skillMarquee.slice(midpoint);
+const marqueeOne = [...rowOne, ...rowOne];
+const marqueeTwo = [...rowTwo, ...rowTwo];
+---
+
+<section id="skills" class="section-pad-wide">
+  <div class="reveal" data-reveal>
+    <p class="eyebrow">Capabilities</p>
+    <h2 class="heading-section mt-3">Skills</h2>
+    <p class="section-lead">
+      Every skill is listed with what it was used for. Select a card to keep that skill in focus.
+    </p>
+  </div>
+
+  <div class="reveal mt-10 space-y-3" data-reveal aria-hidden="true">
+    <div class="skill-marquee">
+      <div class="skill-marquee-track">
+        {
+          marqueeOne.map((item) => (
+            <span class="logo-chip logo-chip-lg shrink-0">
+              {item.logo && item.logo in logos && <BrandLogo name={item.logo as LogoKey} size={22} />}
+              {item.name}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+    <div class="skill-marquee">
+      <div class="skill-marquee-track skill-marquee-track-reverse">
+        {
+          marqueeTwo.map((item) => (
+            <span class="logo-chip logo-chip-lg shrink-0">
+              {item.logo && item.logo in logos && <BrandLogo name={item.logo as LogoKey} size={22} />}
+              {item.name}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-10 space-y-12">
+    {
+      skillGroups.map((group) => (
+        <div class="reveal" data-reveal>
+          <h3 class="text-lg font-semibold tracking-tight">{group.title}</h3>
+          <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+            {group.items.map((item) => (
+              <li>
+                <button
+                  type="button"
+                  class="skill-card surface-card flex h-full w-full flex-col items-start p-5 text-left md:p-6"
+                  data-skill-card={item.name}
+                >
+                  <span class="flex items-center gap-3">
+                    {item.logo && item.logo in logos && <BrandLogo name={item.logo as LogoKey} size={28} />}
+                    <span class="text-lg font-semibold text-[color:var(--color-text)]">{item.name}</span>
+                  </span>
+                  <span class="mt-3 text-base leading-relaxed text-muted">{item.detail}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>

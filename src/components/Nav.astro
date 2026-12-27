@@ -2,38 +2,65 @@
 import { site, navLinks } from '../data/site';
 ---
 
-<header
-  class="sticky top-0 z-50 border-b border-subtle bg-[color:var(--color-bg)]/85 backdrop-blur-md"
->
-  <div class="mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-5 py-4 md:px-8">
-  <a href="/" class="font-display text-lg font-medium tracking-tight hover:text-accent transition-colors">
-      {site.name}
+<header class="site-header sticky top-0 z-50">
+  <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 sm:px-6 md:px-8">
+    <a href="/" class="flex min-w-0 items-center gap-3 text-[15px] font-semibold tracking-tight text-[color:var(--color-text)]" aria-label={site.name}>
+      <img
+        src={site.photo}
+        alt=""
+        width="36"
+        height="36"
+        class="h-9 w-9 rounded-full border border-border object-cover"
+      />
+      <span class="hidden truncate sm:inline">{site.name}</span>
     </a>
-    <nav class="hidden items-center gap-6 text-sm md:flex" aria-label="Primary">
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
       {
         navLinks.map((link) => (
-          <a href={link.href} class="text-muted hover:text-[color:var(--color-text)] transition-colors">
+          <a href={link.href} data-nav-link class="nav-link">
             {link.label}
           </a>
         ))
       }
     </nav>
+
     <div class="flex items-center gap-2">
       <button
         type="button"
         id="theme-toggle"
-        class="rounded-full border border-subtle px-3 py-1.5 text-xs text-muted hover:border-[color:var(--color-accent-dim)] hover:text-accent transition-colors"
+        class="theme-toggle"
         aria-label="Toggle light and dark theme"
       >
-        Theme
+        Dark
       </button>
-      <a
-        href={site.resumePath}
-        class="hidden rounded-full border border-subtle px-3 py-1.5 text-xs font-medium hover:border-[color:var(--color-accent)] hover:text-accent transition-colors sm:inline-block"
-        download
+      <a href={site.resumePage} class="btn-primary nav-resume">Resume</a>
+      <button
+        type="button"
+        id="nav-toggle"
+        class="menu-toggle lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
       >
-        Resume
-      </a>
+        Menu
+      </button>
     </div>
   </div>
+
+  <nav id="mobile-nav" class="mobile-nav lg:hidden" aria-label="Mobile" hidden>
+    <ul class="mx-auto flex max-w-[1200px] flex-col gap-1 px-4 py-4 sm:px-6">
+      {
+        navLinks.map((link) => (
+          <li>
+            <a href={link.href} class="mobile-nav-link">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href={site.resumePage} class="mobile-nav-link font-semibold">Resume</a>
+      </li>
+    </ul>
+  </nav>
 </header>

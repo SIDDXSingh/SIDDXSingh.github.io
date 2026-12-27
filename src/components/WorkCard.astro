@@ -1,5 +1,7 @@
 ---
 import type { CaseStudy } from '../data/caseStudies';
+import { stackLogo } from '../data/logos';
+import BrandLogo from './BrandLogo.astro';
 
 interface Props {
   study: CaseStudy;
@@ -7,30 +9,36 @@ interface Props {
 }
 
 const { study, featured = false } = Astro.props;
+const logos = [...new Set(study.stack.map((item) => stackLogo[item]).filter(Boolean))];
 ---
 
 <article
-  class:list={[
-    'card-hover rounded-2xl border border-subtle bg-surface p-6 md:p-8',
-    featured && 'md:col-span-2',
-  ]}
+  class:list={['surface-card work-card reveal p-5 md:p-6', featured && 'md:col-span-2']}
+  data-reveal
+  data-work-tags={study.tags.join(',')}
 >
-  <p class="font-mono text-xs uppercase tracking-widest text-muted">{study.era}</p>
-  <h3 class="font-display mt-3 text-2xl font-medium">
-    <a href={`/work/${study.slug}`} class="hover:text-accent transition-colors">
+  <p class="eyebrow">{study.era}</p>
+  <h3 class="mt-2 text-xl font-semibold tracking-tight md:text-2xl">
+    <a href={`/work/${study.slug}`} class="hover:underline">
       {study.title}
     </a>
   </h3>
-  <p class="mt-2 text-muted">{study.tagline}</p>
-  <ul class="mt-4 flex flex-wrap gap-2">
-    {study.stack.slice(0, 5).map((t) => (
-      <li class="rounded-full border border-subtle px-2.5 py-0.5 font-mono text-[11px] text-muted">{t}</li>
-    ))}
+  <p class="mt-3 text-base leading-relaxed text-muted">{study.summary}</p>
+  <ul class="mt-4 space-y-2 text-base text-muted">
+    {study.highlights.map((item) => <li class="border-l border-border pl-3">{item}</li>)}
   </ul>
-  <a
-    href={`/work/${study.slug}`}
-    class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
-  >
-    Read case study →
+  <div class="mt-4 flex flex-wrap items-center gap-2">
+    {
+      logos.slice(0, 4).map((name) => (
+        <span class="logo-chip">
+          <BrandLogo name={name} size={16} />
+        </span>
+      ))
+    }
+    <span class="font-mono text-[11px] text-muted">{study.stack.slice(0, 5).join(' · ')}</span>
+  </div>
+  <a href={`/work/${study.slug}`} class="mt-5 inline-flex items-center gap-2 text-base font-semibold text-link hover:underline">
+    View project
+    <span aria-hidden="true">→</span>
   </a>
 </article>

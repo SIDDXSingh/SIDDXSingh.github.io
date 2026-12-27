@@ -1,50 +1,67 @@
 ---
 import type { CaseStudy } from '../data/caseStudies';
+import { caseStudies } from '../data/caseStudies';
+import { stackLogo } from '../data/logos';
+import BrandLogo from './BrandLogo.astro';
 
 interface Props {
   study: CaseStudy;
 }
 
 const { study } = Astro.props;
+const logos = [...new Set(study.stack.map((item) => stackLogo[item]).filter(Boolean))];
+const index = caseStudies.findIndex((item) => item.slug === study.slug);
+const prev = index > 0 ? caseStudies[index - 1] : null;
+const next = index < caseStudies.length - 1 ? caseStudies[index + 1] : null;
 ---
 
-<article class="section-pad pt-28">
-  <a href="/#work" class="text-sm text-muted hover:text-accent">← Back to work</a>
-  <p class="mt-6 font-mono text-xs uppercase tracking-widest text-muted">{study.era}</p>
-  <h1 class="font-display mt-2 text-4xl font-medium md:text-5xl">{study.title}</h1>
-  <p class="mt-4 max-w-2xl text-lg text-muted">{study.tagline}</p>
-
-  <div class="mt-8 flex flex-wrap gap-2">
-    {study.stack.map((t) => (
-      <span class="rounded-full border border-subtle px-3 py-1 font-mono text-xs text-muted">{t}</span>
-    ))}
+<article class="section-pad-wide page-header">
+  <a href="/#work" class="link-back">← Work</a>
+  <p class="eyebrow mt-8">{study.era}</p>
+  <h1 class="heading-page mt-3">{study.title}</h1>
+  <p class="mt-4 max-w-3xl text-base leading-relaxed text-muted md:text-lg">{study.summary}</p>
+  <p class="mt-3 text-base text-[color:var(--color-text)]">{study.role}</p>
+  <p class="mt-2 text-sm text-muted">Described at a high level.</p>
+  <div class="mt-5 flex flex-wrap items-center gap-2">
+    {
+      logos.map((name) => (
+        <span class="logo-chip">
+          <BrandLogo name={name} size={16} />
+        </span>
+      ))
+    }
   </div>
+  <p class="mt-3 font-mono text-sm text-muted">{study.stack.join(' · ')}</p>
+
+  <ul class="mt-8 grid gap-3 sm:grid-cols-3">
+    {study.highlights.map((item) => <li class="surface-card p-5 text-base leading-relaxed">{item}</li>)}
+  </ul>
 
   <section class="mt-12">
-    <h2 class="font-display text-2xl">Context</h2>
-    <ul class="mt-4 list-disc space-y-2 pl-5 text-muted leading-relaxed">
+    <h2 class="heading-section">Context</h2>
+    <ul class="mt-4 space-y-3 text-base leading-relaxed text-muted">
       {study.context.map((c) => <li>{c}</li>)}
     </ul>
   </section>
 
   {
     study.architecture && (
-      <section class="mt-12 grid gap-4 md:grid-cols-2">
-        <div class="rounded-2xl border border-subtle bg-surface p-6">
-          <h3 class="font-mono text-xs uppercase text-accent">Authentication engine</h3>
-          <p class="mt-3 text-sm text-muted leading-relaxed">{study.architecture.left}</p>
+      <section class="mt-12 grid gap-6 md:grid-cols-2">
+        <div class="surface-card p-5">
+          <h3 class="eyebrow">{study.architecture.leftTitle}</h3>
+          <p class="mt-2 text-base leading-relaxed text-muted">{study.architecture.left}</p>
         </div>
-        <div class="rounded-2xl border border-subtle bg-surface p-6">
-          <h3 class="font-mono text-xs uppercase text-accent">Issuer ACS</h3>
-          <p class="mt-3 text-sm text-muted leading-relaxed">{study.architecture.right}</p>
+        <div class="surface-card p-5">
+          <h3 class="eyebrow">{study.architecture.rightTitle}</h3>
+          <p class="mt-2 text-base leading-relaxed text-muted">{study.architecture.right}</p>
         </div>
       </section>
     )
   }
 
   <section class="mt-12">
-    <h2 class="font-display text-2xl">My contribution</h2>
-    <ul class="mt-4 list-disc space-y-2 pl-5 text-muted leading-relaxed">
+    <h2 class="heading-section">Contribution</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-muted">
       {study.contribution.map((c) => <li>{c}</li>)}
     </ul>
   </section>
@@ -52,12 +69,12 @@ const { study } = Astro.props;
   {
     study.flow && (
       <section class="mt-12">
-        <h2 class="font-display text-2xl">Flow</h2>
+        <h2 class="heading-section">How it works</h2>
         <ol class="mt-4 space-y-3">
           {study.flow.map((step, i) => (
-            <li class="flex gap-4 rounded-xl border border-subtle bg-elevated p-4">
-              <span class="font-mono text-sm text-accent">{i + 1}</span>
-              <span class="text-sm text-muted">{step}</span>
+            <li class="surface-card flex gap-4 p-5 text-base">
+              <span class="font-mono text-sm text-muted">{i + 1}</span>
+              <span class="text-muted">{step}</span>
             </li>
           ))}
         </ol>
@@ -66,17 +83,38 @@ const { study } = Astro.props;
   }
 
   <section class="mt-12">
-    <h2 class="font-display text-2xl">Outcomes</h2>
-    <ul class="mt-4 list-disc space-y-2 pl-5 text-muted">
+    <h2 class="heading-section">Outcomes</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5 text-base text-muted">
       {study.outcomes.map((o) => <li>{o}</li>)}
     </ul>
   </section>
 
   {
     study.note && (
-      <aside class="mt-12 rounded-2xl border border-dashed border-subtle p-6 text-sm text-muted">
+      <aside class="mt-12 border-l-2 border-border pl-4 text-base leading-relaxed text-muted">
         {study.note}
       </aside>
     )
   }
+
+  <nav class="mt-14 flex flex-col gap-3 border-t border-border pt-6 text-base sm:flex-row sm:items-center sm:justify-between" aria-label="Selected work">
+    {
+      prev ? (
+        <a href={`/work/${prev.slug}`} class="link-inline">
+          ← {prev.title}
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      next ? (
+        <a href={`/work/${next.slug}`} class="link-inline sm:text-right">
+          {next.title} →
+        </a>
+      ) : (
+        <span />
+      )
+    }
+  </nav>
 </article>

@@ -24,7 +24,7 @@ export const impactMetrics: Metric[] = [
     numeric: 120,
     suffix: 'M+',
     label: 'Records migrated without downtime',
-    hint: 'HDFC NetSafe SQL Server to MySQL',
+    hint: 'HDFC NetSafe platform migration',
   },
   {
     value: '1,000',

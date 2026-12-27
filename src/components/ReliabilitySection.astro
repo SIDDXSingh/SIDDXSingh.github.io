@@ -1,0 +1,63 @@
+---
+import { caseStudies } from '../data/caseStudies';
+
+const reliability = caseStudies.find((c) => c.slug === 'reliability')!;
+
+const cards = [
+  {
+    kicker: 'Leadership',
+    title: 'ICICI engineering pod',
+    body: 'Lead the ICICI pod in Wibmo ACS. Mentor two junior engineers, own HLD/LLD, and review delivery.',
+  },
+  {
+    kicker: 'Migration',
+    title: '95M+ ICICI records',
+    body: 'Migrated and reconciled 95M+ ICICI records with batch processing.',
+  },
+  {
+    kicker: 'Capacity',
+    title: 'Festive-sale load tests',
+    body: 'Direct ACS load testing before Big Billion Days and the Great Indian Festival. Tested throughput rose from about 150 to about 1,000 TPS as a team result.',
+  },
+  {
+    kicker: 'Recovery',
+    title: '1M+ records restored',
+    body: 'Recovered 1M+ authentication records so payments could be reconciled.',
+  },
+  {
+    kicker: 'Quality',
+    title: 'API automation',
+    body: 'Introduced automated API checks across ACS modules and reduced repetitive testing effort by more than 60%.',
+  },
+  {
+    kicker: 'Observability',
+    title: '15+ dashboards',
+    body: 'Dashboards for volume, success, and failure trends, with operational alerts.',
+  },
+];
+---
+
+<section id="reliability" class="section-pad-wide">
+  <div class="reveal flex flex-col gap-5 md:flex-row md:items-end md:justify-between" data-reveal>
+    <div>
+      <p class="eyebrow">Production ownership</p>
+      <h2 class="heading-section mt-3">Reliability</h2>
+      <p class="section-lead">
+        Work beyond feature delivery: issuer-scale migrations, festive capacity, recovery, automation, and monitoring.
+      </p>
+    </div>
+    <a href={`/work/${reliability.slug}`} class="btn-secondary shrink-0">View reliability work</a>
+  </div>
+
+  <ul class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    {
+      cards.map((card) => (
+        <li class="surface-card reveal p-6" data-reveal>
+          <p class="eyebrow">{card.kicker}</p>
+          <h3 class="mt-3 text-xl font-semibold tracking-tight">{card.title}</h3>
+          <p class="mt-3 text-base leading-relaxed text-muted">{card.body}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import BrandLogo from '../../components/BrandLogo.astro';
+import { labProjects } from '../../data/lab';
+
+export function getStaticPaths() {
+  return labProjects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout title={project.title} description={project.description} path={`/lab/${project.slug}`}>
+  <Nav />
+  <main class="section-pad-wide page-header">
+    <a href="/lab" class="link-back">← Lab</a>
+    <div class="mt-8 flex items-center gap-2">
+      <BrandLogo name={project.logo} size={22} />
+      <p class="eyebrow">Self project</p>
+    </div>
+    <h1 class="heading-page mt-3">{project.title}</h1>
+    <p class="mt-2 font-mono text-sm text-muted">{project.created}</p>
+    <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-muted">{project.description}</p>
+    {project.team && <p class="mt-3 text-sm text-muted">{project.team}</p>}
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href={project.href} class="btn-primary" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+    </div>
+    <p class="mt-4 font-mono text-[11px] text-muted">{project.stack.join(' · ')}</p>
+
+    {
+      project.metrics && (
+        <ul class="mt-8 grid gap-3 sm:grid-cols-3">
+          {project.metrics.map((m) => (
+            <li class="metric-card">
+              <p class="font-mono text-xl font-medium">{m.value}</p>
+              <p class="mt-1 text-sm text-muted">{m.label}</p>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <section class="mt-12">
+      <h2 class="heading-section">Details</h2>
+      <ul class="mt-4 space-y-3 text-sm leading-relaxed text-muted">
+        {project.details.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    {
+      project.images.length > 0 && (
+        <section class="mt-12">
+          <h2 class="heading-section">Evaluation images</h2>
+          <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+            {project.images.map((image) => (
+              <li class="surface-card overflow-hidden">
+                <img src={image.src} alt={image.alt} class="project-eval" loading="lazy" />
+                {image.caption && <p class="px-4 py-3 text-xs text-muted">{image.caption}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </main>
+  <Footer />
+</BaseLayout>
