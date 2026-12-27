@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
+import HomeTabs, { type MobileTabId } from '../components/HomeTabs.astro';
 
 interface Props {
   title?: string;
@@ -15,6 +16,15 @@ const {
   path = '/',
   home = false,
 } = Astro.props;
+
+function mobileTabFromPath(pathname: string): MobileTabId {
+  if (pathname.startsWith('/work')) return 'work';
+  if (pathname.startsWith('/lab')) return 'lab';
+  if (pathname === '/resume') return 'experience';
+  return 'home';
+}
+
+const mobileTab = mobileTabFromPath(Astro.url.pathname);
 
 const canonical = new URL(path, site.url).href;
 const fullTitle = title === site.name ? `${site.name} · ${site.role} at ${site.company}` : `${title} · ${site.name}`;
@@ -52,8 +62,12 @@ const fullTitle = title === site.name ? `${site.name} · ${site.role} at ${site.
       })();
     </script>
   </head>
-  <body class:list={['min-h-screen antialiased', home && 'is-home']} data-home-tab={home ? 'home' : undefined}>
+  <body
+    class:list={['min-h-screen antialiased', home && 'is-home', 'has-mobile-tabs']}
+    data-home-tab={mobileTab}
+  >
     <slot />
+    <HomeTabs activeTab={mobileTab} isHome={home} />
     <script>
       import '../scripts/theme.ts';
       import '../scripts/counters.ts';

@@ -3,11 +3,35 @@ const TAB_IDS = ['home', 'work', 'reliability', 'experience', 'skills', 'lab', '
 
 type TabId = (typeof TAB_IDS)[number];
 
-const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-home-tab]')];
+const tabs = [...document.querySelectorAll<HTMLElement>('[data-home-tab]')];
 const panels = [...document.querySelectorAll<HTMLElement>('[data-home-panel]')];
 
 function isHomePage() {
-  return document.body.classList.contains('is-home') && tabs.length > 0;
+  return document.body.classList.contains('is-home');
+}
+
+function hasMobileTabs() {
+  return tabs.length > 0 && document.body.classList.contains('has-mobile-tabs');
+}
+
+function isMobile() {
+  return window.matchMedia(MOBILE_QUERY).matches;
+}
+
+function isTabId(value: string): value is TabId {
+  return TAB_IDS.includes(value as TabId);
+}
+
+function tabFromHash(hash: string): TabId {
+  const id = hash.replace(/^#/, '');
+  return isTabId(id) ? id : 'home';
+}
+
+function tabFromPath(pathname: string): TabId {
+  if (pathname.startsWith('/work')) return 'work';
+  if (pathname.startsWith('/lab')) return 'lab';
+  if (pathname === '/resume') return 'experience';
+  return 'home';
 }
 
 function pinMobileTop() {
@@ -32,38 +56,34 @@ function syncSectionIds() {
   });
 }
 
-function isMobile() {
-  return window.matchMedia(MOBILE_QUERY).matches;
-}
-
-function isTabId(value: string): value is TabId {
-  return TAB_IDS.includes(value as TabId);
-}
-
-function tabFromHash(hash: string): TabId {
-  const id = hash.replace(/^#/, '');
-  return isTabId(id) ? id : 'home';
-}
-
-function setActiveTab(id: TabId, updateHash: boolean) {
-  if (!isHomePage()) return;
+function highlightTab(id: TabId) {
+  if (!hasMobileTabs()) return;
 
   document.body.dataset.homeTab = id;
 
   tabs.forEach((tab) => {
     const active = tab.dataset.homeTab === id;
     tab.classList.toggle('is-active', active);
-    tab.setAttribute('aria-selected', String(active));
-    tab.tabIndex = active ? 0 : -1;
-    if (active && isMobile()) {
-      tab.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    if (tab.hasAttribute('data-home-tab-link')) {
+      tab.setAttribute('aria-selected', String(active));
+    }
+    if (active) {
+      tab.setAttribute('aria-current', 'page');
+    } else {
+      tab.removeAttribute('aria-current');
     }
   });
+}
+
+function setActiveTab(id: TabId, updateHash: boolean) {
+  if (!isHomePage() || !isMobile()) return;
+
+  highlightTab(id);
 
   panels.forEach((panel) => {
     const active = panel.dataset.homePanel === id;
     panel.classList.toggle('is-active', active);
-    panel.hidden = isMobile() ? !active : false;
+    panel.hidden = !active;
   });
 
   if (updateHash) {
@@ -76,24 +96,38 @@ function setActiveTab(id: TabId, updateHash: boolean) {
   requestAnimationFrame(pinMobileTop);
 }
 
-function activateFromLocation(updateHash = false) {
-  if (!isHomePage()) return;
+function activateFromLocation() {
+  if (!hasMobileTabs()) return;
+
   syncSectionIds();
+
   if (!isMobile()) {
-    panels.forEach((panel) => {
-      panel.hidden = false;
-      panel.classList.add('is-active');
-    });
+    if (isHomePage()) {
+      panels.forEach((panel) => {
+        panel.hidden = false;
+        panel.classList.add('is-active');
+      });
+    }
     return;
   }
-  setActiveTab(tabFromHash(window.location.hash), updateHash);
+
+  if (isHomePage()) {
+    setActiveTab(tabFromHash(window.location.hash), false);
+    return;
+  }
+
+  highlightTab(tabFromPath(window.location.pathname));
 }
 
 tabs.forEach((tab) => {
-  tab.addEventListener('click', () => {
+  tab.addEventListener('click', (event) => {
     const id = tab.dataset.homeTab;
     if (!id || !isTabId(id)) return;
-    setActiveTab(id, true);
+
+    if (isHomePage() && isMobile() && tab.hasAttribute('data-home-tab-link')) {
+      event.preventDefault();
+      setActiveTab(id, true);
+    }
   });
 });
 
@@ -115,7 +149,10 @@ if ('scrollRestoration' in history) {
 }
 
 window.addEventListener('hashchange', () => activateFromLocation());
-window.addEventListener('load', pinMobileTop);
+window.addEventListener('load', () => {
+  activateFromLocation();
+  pinMobileTop();
+});
 window.matchMedia(MOBILE_QUERY).addEventListener('change', () => activateFromLocation());
 
 activateFromLocation();
