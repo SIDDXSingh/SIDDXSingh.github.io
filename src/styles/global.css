@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/newsreader/v22/cY9efjOCX1ZuazfRZAtiiNmJEDe3UeN0-1WaGvcrhrNH.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/ibmplexsans/v23/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys43PW.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/ibmplexmono/v19/-F63fjptAgt5VM-kVkKYVa1Wkw.woff2")
+    format("woff2");
+}
+
+@theme {
+  --color-bg: #0b0d10;
+  --color-bg-elevated: #12151a;
+  --color-surface: #181c24;
+  --color-border: #2a3140;
+  --color-text: #f2efe8;
+  --color-muted: #9aa3b2;
+  --color-accent: #c6a15b;
+  --color-accent-dim: #8a7340;
+  --color-slate-cool: #6b8aad;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.light {
+  --color-bg: #f7f5f0;
+  --color-bg-elevated: #ffffff;
+  --color-surface: #edeae3;
+  --color-border: #d4cfc4;
+  --color-text: #14161a;
+  --color-muted: #5c6470;
+  --color-accent: #9a7b3a;
+  --color-accent-dim: #7a6230;
+  --color-slate-cool: #3d6a8f;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.text-muted {
+  color: var(--color-muted);
+}
+
+.bg-elevated {
+  background-color: var(--color-bg-elevated);
+}
+
+.bg-surface {
+  background-color: var(--color-surface);
+}
+
+.border-subtle {
+  border-color: var(--color-border);
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+.bg-accent {
+  background-color: var(--color-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.section-pad {
+  @apply px-5 py-20 md:px-8 lg:px-10 max-w-[1120px] mx-auto;
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+.card-hover {
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.card-hover:hover {
+  border-color: var(--color-accent-dim);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.journey-active {
+  border-color: var(--color-accent) !important;
+  color: var(--color-accent) !important;
+  background-color: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}

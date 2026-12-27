@@ -1,0 +1,36 @@
+---
+import type { CaseStudy } from '../data/caseStudies';
+
+interface Props {
+  study: CaseStudy;
+  featured?: boolean;
+}
+
+const { study, featured = false } = Astro.props;
+---
+
+<article
+  class:list={[
+    'card-hover rounded-2xl border border-subtle bg-surface p-6 md:p-8',
+    featured && 'md:col-span-2',
+  ]}
+>
+  <p class="font-mono text-xs uppercase tracking-widest text-muted">{study.era}</p>
+  <h3 class="font-display mt-3 text-2xl font-medium">
+    <a href={`/work/${study.slug}`} class="hover:text-accent transition-colors">
+      {study.title}
+    </a>
+  </h3>
+  <p class="mt-2 text-muted">{study.tagline}</p>
+  <ul class="mt-4 flex flex-wrap gap-2">
+    {study.stack.slice(0, 5).map((t) => (
+      <li class="rounded-full border border-subtle px-2.5 py-0.5 font-mono text-[11px] text-muted">{t}</li>
+    ))}
+  </ul>
+  <a
+    href={`/work/${study.slug}`}
+    class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
+  >
+    Read case study →
+  </a>
+</article>

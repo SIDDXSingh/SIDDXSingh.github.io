@@ -1,0 +1,26 @@
+---
+import { impactMetrics } from '../data/metrics';
+---
+
+<section class="border-y border-subtle bg-elevated/50 section-pad py-12" aria-label="Impact metrics">
+  <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+    {
+      impactMetrics.map((m) => (
+        <li class="group">
+          <p
+            class="font-mono text-3xl font-medium text-accent"
+            {...(m.numeric != null
+              ? { 'data-count-end': String(m.numeric), 'data-count-suffix': m.suffix ?? '' }
+              : {})}
+          >
+            {m.numeric == null ? m.value : `0${m.suffix ?? ''}`}
+          </p>
+          <p class="mt-2 text-sm font-medium">{m.label}</p>
+          <p class="mt-1 text-xs text-muted opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+            {m.hint}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

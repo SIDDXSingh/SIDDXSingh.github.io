@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { labProjects, labCompact } from '../data/lab';
+---
+
+<BaseLayout title="Lab" description="Machine learning and computer vision experiments from college and early projects." path="/lab">
+  <Nav />
+  <main class="section-pad pt-28">
+    <a href="/" class="text-sm text-muted hover:text-accent">← Home</a>
+    <h1 class="font-display mt-6 text-4xl font-medium">Lab</h1>
+    <p class="mt-4 max-w-2xl text-muted leading-relaxed">
+      Autoencoders, classifiers, and OpenCV projects from college. These are learning experiments, not production systems — kept short so production payment work stays in focus.
+    </p>
+
+    <ul class="mt-12 grid gap-6 md:grid-cols-2">
+      {
+        labProjects.map((p) => (
+          <li class="card-hover rounded-2xl border border-subtle bg-surface p-6">
+            <a
+              href={p.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-display text-xl font-medium hover:text-accent"
+            >
+              {p.title}
+            </a>
+            <p class="mt-3 text-sm text-muted">{p.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="font-display mt-16 text-2xl">More vision experiments</h2>
+    <ul class="mt-6 flex flex-wrap gap-3">
+      {
+        labCompact.map((p) => (
+          <li>
+            <a
+              href={p.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-full border border-subtle px-4 py-2 text-sm text-muted hover:border-[color:var(--color-accent)] hover:text-accent transition-colors"
+            >
+              {p.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+  <Footer />
+</BaseLayout>

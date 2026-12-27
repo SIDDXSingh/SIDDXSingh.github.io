@@ -1,0 +1,82 @@
+---
+import type { CaseStudy } from '../data/caseStudies';
+
+interface Props {
+  study: CaseStudy;
+}
+
+const { study } = Astro.props;
+---
+
+<article class="section-pad pt-28">
+  <a href="/#work" class="text-sm text-muted hover:text-accent">← Back to work</a>
+  <p class="mt-6 font-mono text-xs uppercase tracking-widest text-muted">{study.era}</p>
+  <h1 class="font-display mt-2 text-4xl font-medium md:text-5xl">{study.title}</h1>
+  <p class="mt-4 max-w-2xl text-lg text-muted">{study.tagline}</p>
+
+  <div class="mt-8 flex flex-wrap gap-2">
+    {study.stack.map((t) => (
+      <span class="rounded-full border border-subtle px-3 py-1 font-mono text-xs text-muted">{t}</span>
+    ))}
+  </div>
+
+  <section class="mt-12">
+    <h2 class="font-display text-2xl">Context</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5 text-muted leading-relaxed">
+      {study.context.map((c) => <li>{c}</li>)}
+    </ul>
+  </section>
+
+  {
+    study.architecture && (
+      <section class="mt-12 grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-subtle bg-surface p-6">
+          <h3 class="font-mono text-xs uppercase text-accent">Authentication engine</h3>
+          <p class="mt-3 text-sm text-muted leading-relaxed">{study.architecture.left}</p>
+        </div>
+        <div class="rounded-2xl border border-subtle bg-surface p-6">
+          <h3 class="font-mono text-xs uppercase text-accent">Issuer ACS</h3>
+          <p class="mt-3 text-sm text-muted leading-relaxed">{study.architecture.right}</p>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="mt-12">
+    <h2 class="font-display text-2xl">My contribution</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5 text-muted leading-relaxed">
+      {study.contribution.map((c) => <li>{c}</li>)}
+    </ul>
+  </section>
+
+  {
+    study.flow && (
+      <section class="mt-12">
+        <h2 class="font-display text-2xl">Flow</h2>
+        <ol class="mt-4 space-y-3">
+          {study.flow.map((step, i) => (
+            <li class="flex gap-4 rounded-xl border border-subtle bg-elevated p-4">
+              <span class="font-mono text-sm text-accent">{i + 1}</span>
+              <span class="text-sm text-muted">{step}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+  <section class="mt-12">
+    <h2 class="font-display text-2xl">Outcomes</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5 text-muted">
+      {study.outcomes.map((o) => <li>{o}</li>)}
+    </ul>
+  </section>
+
+  {
+    study.note && (
+      <aside class="mt-12 rounded-2xl border border-dashed border-subtle p-6 text-sm text-muted">
+        {study.note}
+      </aside>
+    )
+  }
+</article>
