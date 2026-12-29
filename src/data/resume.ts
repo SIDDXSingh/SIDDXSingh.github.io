@@ -1,3 +1,5 @@
+import { resumeSkillGroups } from './skills';
+
 export const resume = {
   summary:
     'Backend Software Development Engineer with 3+ years at PayU designing highly concurrent payment systems with Java and Spring Boot. Worked on issuer authentication for Axis Bank and ICICI Bank with PayU and Wibmo teams. Modernized HDFC NetSafe, increasing throughput more than eightfold and migrating 120M+ transaction records without downtime.',
@@ -56,29 +58,7 @@ export const resume = {
     degree: 'Bachelor of Technology (B.Tech) in Civil Engineering',
     period: 'July 2019 – July 2023',
   },
-  skills: [
-    {
-      label: 'Core competencies',
-      value:
-        'Data structures and algorithms, system design (HLD/LLD), object-oriented design, design patterns, distributed systems, event-driven architecture, concurrency, CI/CD',
-    },
-    {
-      label: 'Languages and frameworks',
-      value: 'Java, SQL, C++, Python, JavaScript, Spring Boot, Hibernate, Vert.x, React',
-    },
-    {
-      label: 'Backend and data',
-      value: 'REST APIs, microservices, multithreading, Apache Kafka, Redis, MySQL, Oracle, MSSQL, PostgreSQL',
-    },
-    {
-      label: 'Testing and infrastructure',
-      value: 'API automation, Kibana, Grafana, Docker, Kubernetes, Jenkins, AWS, Linux',
-    },
-    {
-      label: 'Payments and identity',
-      value: 'EMV 3DS, multi-factor authentication (MFA), WebAuthn, FIDO2, passkeys',
-    },
-  ],
+  skills: resumeSkillGroups,
   achievements: [
     'Extra Miles Award — HDFC NetSafe for the zero-downtime database migration.',
     'Extra Miles Award — HDFC Kavach for integrating in-app payment approvals.',

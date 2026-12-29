@@ -19,7 +19,7 @@ import { resume } from '../data/resume';
         </p>
       </div>
       <div class="flex flex-wrap gap-3">
-        <a href={site.resumePath} class="btn-primary" download>Download PDF</a>
+        <a href={site.resumePath} class="btn-primary" download="SiddharthSinghResume48.pdf">Download PDF</a>
         <a href={`mailto:${site.email}`} class="btn-secondary">Email</a>
       </div>
     </div>
@@ -55,7 +55,7 @@ import { resume } from '../data/resume';
                 </div>
                 <div class="mt-1 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
                   <p class="text-base font-medium">{job.role}</p>
-                  <p class="font-mono text-sm text-muted">{job.period}</p>
+                  <p class="text-sm text-muted">{job.period}</p>
                 </div>
                 {job.groups.map((group) => (
                   <div class="mt-5">
@@ -79,7 +79,7 @@ import { resume } from '../data/resume';
         </div>
         <div class="mt-1 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
           <p class="text-base">{resume.education.degree}</p>
-          <p class="font-mono text-sm text-muted">{resume.education.period}</p>
+          <p class="text-sm text-muted">{resume.education.period}</p>
         </div>
       </section>
 
@@ -89,7 +89,7 @@ import { resume } from '../data/resume';
           {
             resume.skills.map((item) => (
               <div>
-                <dt class="text-sm font-semibold uppercase tracking-[0.08em] text-muted">{item.label}</dt>
+                <dt class="text-sm font-semibold text-muted">{item.label}</dt>
                 <dd class="mt-1 text-base leading-relaxed">{item.value}</dd>
               </div>
             ))
@@ -106,7 +106,7 @@ import { resume } from '../data/resume';
     </article>
 
     <div class="mt-8 flex flex-wrap gap-3">
-      <a href={site.resumePath} class="btn-primary" download>Download PDF</a>
+      <a href={site.resumePath} class="btn-primary" download="SiddharthSinghResume48.pdf">Download PDF</a>
       <a href="/#contact" class="btn-secondary">Contact</a>
     </div>
   </main>

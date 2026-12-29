@@ -1,86 +1,338 @@
+import type { LogoKey } from './logos';
+export type SkillIconName = 'systems' | 'nodes' | 'code' | 'branches' | 'cycle' | 'layers' | 'database' | 'shield';
 export type SkillItem = {
   name: string;
   detail: string;
-  logo?: string;
+  logo?: LogoKey;
+  icon?: SkillIconName;
+  aliases?: string;
+  tags?: string[];
+  resumeLabel?: string;
+  inResume?: boolean;
+};
+export type SkillGroup = {
+  id: string;
+  title: string;
+  label: string;
+  description: string;
+  items: SkillItem[];
+  inResume?: boolean;
 };
 
-export const skillGroups = [
+export const skillGroups: SkillGroup[] = [
   {
-    title: 'Payments & identity',
-    items: [
-      { name: 'EMV 3-D Secure', detail: 'Issuer challenge journeys and OTP fallback for card payments.', logo: 'emv' },
-      { name: 'ACS', detail: 'Wibmo Access Control Server work for issuer authentication.', logo: 'wibmo' },
-      { name: 'FlashPay MFA', detail: 'Biometric checkout with device binding on existing 3DS rails.', logo: 'payu' },
-      { name: 'WebAuthn / FIDO2 / Passkeys', detail: 'Passkey registration and authentication for issuer challenges.', logo: 'webauthn' },
-      { name: 'Out-of-band authentication', detail: 'Bank-app approval design and integration.', logo: 'oob' },
-      { name: 'Payment routing', detail: 'Configurable provider selection, traffic split, and fallback.', logo: 'routing' },
-      { name: 'Issuer integrations', detail: 'Axis, ICICI, and HDFC authentication and platform work.', logo: 'issuers' },
-      { name: 'Reconciliation', detail: 'Migration checks and payment-record matching.', logo: 'reconciliation' },
-    ],
+    "id": "engineering",
+    "title": "Core competencies",
+    "label": "Engineering",
+    "description": "Architecture, fundamentals, and reliable execution.",
+    "items": [
+      {
+        "name": "Data Structures & Algorithms (DSA)",
+        "detail": "Data structures, algorithmic problem-solving, and performance-critical logic.",
+        "icon": "nodes"
+      },
+      {
+        "name": "System Design (HLD/LLD)",
+        "detail": "High-level and low-level designs reviewed with architects.",
+        "icon": "systems"
+      },
+      {
+        "name": "Microservices",
+        "detail": "Service boundaries and extraction of routing and administration services.",
+        "icon": "systems"
+      },
+      {
+        "name": "REST APIs",
+        "detail": "Service contracts, request handling, timeouts, and fallback behavior.",
+        "icon": "code"
+      },
+      {
+        "name": "Distributed Systems",
+        "detail": "Services, asynchronous communication, and consistency across backend workflows.",
+        "icon": "systems"
+      },
+      {
+        "name": "Concurrency",
+        "detail": "Coordinating parallel work and addressing application bottlenecks.",
+        "icon": "branches"
+      },
+      {
+        "name": "Multithreading",
+        "detail": "Java thread pools for parallel migration batches.",
+        "icon": "branches"
+      },
+      {
+        "name": "CI/CD",
+        "detail": "Build, test, and release pipelines for backend services.",
+        "icon": "cycle"
+      },
+      {
+        "name": "Event-Driven Architecture (EDA)",
+        "detail": "Kafka-based audit events, consent updates, and recovery workflows.",
+        "icon": "branches"
+      },
+      {
+        "name": "Object-Oriented Design & Programming (OOD/OOP)",
+        "detail": "Object modelling, encapsulation, and maintainable service code.",
+        "icon": "layers"
+      },
+      {
+        "name": "SOLID Principles",
+        "detail": "Design principles for cohesive, extensible software.",
+        "icon": "layers"
+      },
+      {
+        "name": "Design Patterns",
+        "detail": "Reusable approaches to common software-design problems.",
+        "icon": "layers"
+      }
+    ]
   },
   {
-    title: 'Backend',
-    items: [
-      { name: 'Java', detail: 'Primary language for ACS, routing, migrations, and utilities.', logo: 'java' },
-      { name: 'Spring Boot', detail: 'Microservices, migration utilities, and ACS-facing APIs.', logo: 'spring' },
-      { name: 'Hibernate', detail: 'ORM access for issuer and platform persistence.', logo: 'hibernate' },
-      { name: 'Vert.x', detail: 'Async card-operations services with React admin flows.', logo: 'vertx' },
-      { name: 'REST APIs', detail: 'Authentication, routing, and admin contracts with timeouts and fallback.', logo: 'rest' },
-      { name: 'Microservices', detail: 'Extracted routing and admin services on Java 17.', logo: 'microservices' },
-      { name: 'Concurrency', detail: 'Parallel processing for high-volume migration and platform work.', logo: 'concurrency' },
-      { name: 'Platform modernization', detail: 'Legacy payment-platform upgrades and runtime updates.', logo: 'modernization' },
-    ],
+    "id": "languages",
+    "title": "Programming languages",
+    "label": "Languages",
+    "description": "The languages behind services, queries, and experiments.",
+    "items": [
+      {
+        "name": "Java",
+        "detail": "Primary language for backend services, migrations, and operational utilities.",
+        "logo": "java"
+      },
+      {
+        "name": "C++",
+        "detail": "Coursework, algorithms, and programming practice.",
+        "logo": "cplusplus"
+      },
+      {
+        "name": "Python",
+        "detail": "Machine-learning notebooks, computer-vision scripts, and experiments.",
+        "logo": "python"
+      },
+      {
+        "name": "JavaScript",
+        "detail": "Administration and interface work alongside backend services.",
+        "logo": "javascript"
+      },
+      {
+        "name": "SQL",
+        "detail": "Queries, migration mappings, reconciliation, and provider-failure analysis.",
+        "icon": "database"
+      }
+    ]
   },
   {
-    title: 'Data & messaging',
-    items: [
-      { name: 'Apache Kafka', detail: 'Audit events, asynchronous updates, and recovery support.', logo: 'kafka' },
-      { name: 'Redis', detail: 'Short-lived authentication state and session support.', logo: 'redis' },
-      { name: 'MySQL', detail: 'Relational persistence for issuer and platform services.', logo: 'mysql' },
-      { name: 'Oracle', detail: 'Additional issuer persistence alongside MySQL.', logo: 'oracle' },
-      { name: 'MSSQL', detail: 'Microsoft SQL Server, used on the legacy platform before migration.', logo: 'sqlserver' },
-      { name: 'PostgreSQL', detail: 'Relational store used across backend services.', logo: 'postgres' },
-      { name: 'MongoDB', detail: 'Document store listed in the working stack.', logo: 'mongo' },
-    ],
+    "id": "frameworks",
+    "title": "Frameworks & libraries",
+    "label": "Frameworks",
+    "description": "Application frameworks from service APIs to administration UIs.",
+    "items": [
+      {
+        "name": "Spring Boot",
+        "detail": "Microservices, authentication APIs, and batch-migration utilities.",
+        "logo": "spring"
+      },
+      {
+        "name": "Hibernate",
+        "detail": "Object-relational mapping and persistence in backend services.",
+        "logo": "hibernate"
+      },
+      {
+        "name": "J2EE",
+        "detail": "Java enterprise application development.",
+        "logo": "java"
+      },
+      {
+        "name": "Vert.x",
+        "detail": "Asynchronous bulk card operations and real-time card-status updates.",
+        "logo": "vertx"
+      },
+      {
+        "name": "JBoss",
+        "detail": "Application-server upgrades during NetSafe modernization.",
+        "logo": "jboss"
+      },
+      {
+        "name": "ReactJS",
+        "detail": "Administration interfaces for card-operations workflows.",
+        "logo": "react",
+        "aliases": "React"
+      }
+    ]
   },
   {
-    title: 'Security concepts',
-    items: [
-      { name: 'Session security', detail: 'Authenticated sessions for payment SDK and API requests.', logo: 'session' },
-      { name: 'Payload integrity', detail: 'Checks that authentication messages have not been altered.', logo: 'integrity' },
-      { name: 'Encryption', detail: 'Protection of sensitive authentication payloads in transit.', logo: 'encryption' },
-      { name: 'Key exchange', detail: 'Secure session setup between client and authentication services.', logo: 'keyexchange' },
-      { name: 'Signature verification', detail: 'Signed approvals and WebAuthn assertion checks.', logo: 'signature' },
-      { name: 'Device binding', detail: 'Binding a card journey to a verified customer device.', logo: 'devicebinding' },
-    ],
+    "id": "data",
+    "title": "Databases & caching",
+    "label": "Data",
+    "description": "Relational stores, documents, and short-lived application state.",
+    "items": [
+      {
+        "name": "MySQL",
+        "detail": "Relational persistence and the target of the NetSafe migration.",
+        "logo": "mysql"
+      },
+      {
+        "name": "MS SQL Server",
+        "detail": "Legacy NetSafe data, type mappings, and change capture before cutover.",
+        "logo": "sqlserver",
+        "aliases": "MSSQL Microsoft SQL Server"
+      },
+      {
+        "name": "PostgreSQL",
+        "detail": "Relational data modelling and SQL.",
+        "logo": "postgres"
+      },
+      {
+        "name": "Oracle",
+        "detail": "Card-registration persistence alongside MySQL.",
+        "logo": "oracle"
+      },
+      {
+        "name": "MongoDB",
+        "detail": "Document-oriented storage and querying.",
+        "logo": "mongo"
+      },
+      {
+        "name": "Redis",
+        "detail": "Authentication challenges, retry limits, and time-sensitive approval state.",
+        "logo": "redis"
+      }
+    ]
   },
   {
-    title: 'Quality & ops',
-    items: [
-      { name: 'API automation', detail: 'Automated API checks across ACS modules; 60%+ less testing effort.', logo: 'apiautomation' },
-      { name: 'Grafana', detail: 'Payment and application dashboards with paging alerts.', logo: 'grafana' },
-      { name: 'Kibana', detail: 'Log and merchant-metric views for operations.', logo: 'kibana' },
-      { name: 'Docker', detail: 'Container packaging used in the delivery stack.', logo: 'docker' },
-      { name: 'Kubernetes', detail: 'Orchestration exposure on cloud environments.', logo: 'kubernetes' },
-      { name: 'Jenkins', detail: 'CI pipelines for backend services.', logo: 'jenkins' },
-      { name: 'AWS', detail: 'Cloud infrastructure used for backend services.', logo: 'aws' },
-      { name: 'Linux', detail: 'Day-to-day runtime and debugging environment.', logo: 'linux' },
-      { name: 'CI/CD', detail: 'Build, test, and release support with production monitoring.', logo: 'cicd' },
-    ],
+    "id": "infrastructure",
+    "title": "DevOps & infrastructure",
+    "label": "Infrastructure",
+    "description": "Messaging, delivery tooling, and cloud environments.",
+    "items": [
+      {
+        "name": "Apache Kafka",
+        "detail": "Audit pipelines, batched consent updates, retries, and recovery.",
+        "logo": "kafka"
+      },
+      {
+        "name": "Docker",
+        "detail": "Container packaging in the backend delivery stack.",
+        "logo": "docker"
+      },
+      {
+        "name": "Kubernetes",
+        "detail": "Container-orchestration exposure in cloud environments.",
+        "logo": "kubernetes"
+      },
+      {
+        "name": "Jenkins",
+        "detail": "Continuous integration and delivery for backend services.",
+        "logo": "jenkins"
+      },
+      {
+        "name": "AWS",
+        "detail": "Cloud infrastructure: EC2, S3, EKS, and ElastiCache.",
+        "logo": "aws",
+        "resumeLabel": "AWS (EC2, S3, EKS, ElastiCache)",
+        "tags": [
+          "EC2",
+          "S3",
+          "EKS",
+          "ElastiCache"
+        ]
+      },
+      {
+        "name": "Linux",
+        "detail": "Runtime troubleshooting, service operations, and debugging.",
+        "logo": "linux"
+      }
+    ]
   },
   {
-    title: 'Also',
-    items: [
-      { name: 'SQL', detail: 'Querying, migration mapping, and routing-failure analysis.', logo: 'sql' },
-      { name: 'C++', detail: 'Additional language used in earlier coursework and practice.', logo: 'cplusplus' },
-      { name: 'Python', detail: 'ML notebooks, vision scripts, and experiment code.', logo: 'python' },
-      { name: 'JavaScript', detail: 'Admin and UI work alongside backend services.', logo: 'javascript' },
-      { name: 'React', detail: 'Admin interface for card-operations workflows.', logo: 'react' },
-      { name: 'System design (HLD/LLD)', detail: 'Architecture-reviewed designs for issuer authentication features.', logo: 'systemdesign' },
-      { name: 'PyTorch', detail: 'Autoencoders, GANs, YOLO, and U-Net experiments.', logo: 'pytorch' },
-      { name: 'OpenCV', detail: 'Sign-language detection, tracking, and classical vision.', logo: 'opencv' },
-    ],
+    "id": "testing",
+    "title": "Testing & observability",
+    "label": "Testing",
+    "description": "Checks and operational visibility that support production work.",
+    "items": [
+      {
+        "name": "Karate",
+        "detail": "Automated API testing across ACS services and modules; over 60% less testing effort.",
+        "logo": "karate"
+      },
+      {
+        "name": "Kibana",
+        "detail": "Log analysis and merchant-metric dashboards.",
+        "logo": "kibana"
+      },
+      {
+        "name": "Grafana",
+        "detail": "Production dashboards with operational and on-call alerts.",
+        "logo": "grafana"
+      }
+    ]
   },
-] as const;
+  {
+    "id": "ml",
+    "title": "Machine learning",
+    "label": "ML",
+    "description": "Libraries used for earlier projects and experimentation.",
+    "items": [
+      {
+        "name": "PyTorch",
+        "detail": "Autoencoders, GANs, object detection, and segmentation experiments.",
+        "logo": "pytorch"
+      },
+      {
+        "name": "TensorFlow",
+        "detail": "Machine-learning models and training workflows.",
+        "logo": "tensorflow"
+      },
+      {
+        "name": "NumPy",
+        "detail": "Numerical computing and array-based data processing.",
+        "logo": "numpy"
+      },
+      {
+        "name": "Pandas",
+        "detail": "Tabular data preparation and analysis.",
+        "logo": "pandas"
+      },
+      {
+        "name": "OpenCV",
+        "detail": "Earlier projects in sign-language detection, tracking, and classical vision.",
+        "logo": "opencv",
+        "inResume": false
+      }
+    ]
+  },
+  {
+    "id": "identity",
+    "title": "Payments & identity",
+    "label": "Identity",
+    "description": "Domain experience applied to authentication and payment platforms.",
+    "inResume": false,
+    "items": [
+      {
+        "name": "EMV 3-D Secure",
+        "detail": "Issuer authentication challenges and OTP fallback.",
+        "icon": "shield"
+      },
+      {
+        "name": "WebAuthn / FIDO2 / Passkeys",
+        "detail": "Passkey registration, authentication, and assertion verification.",
+        "logo": "webauthn"
+      },
+      {
+        "name": "MFA & device binding",
+        "detail": "Biometric checkout and bank-app approvals tied to a verified device.",
+        "icon": "shield"
+      },
+      {
+        "name": "Payment routing",
+        "detail": "Configurable provider selection, traffic allocation, and fallback.",
+        "icon": "branches"
+      }
+    ]
+  }
+];
 
-export const skillMarquee = skillGroups.flatMap((group) => group.items);
+export const resumeSkillGroups = skillGroups.filter((group) => group.inResume !== false).map((group) => ({
+  label: group.title,
+  value: group.items.filter((item) => item.inResume !== false).map((item) => item.resumeLabel ?? item.name).join(', '),
+}));

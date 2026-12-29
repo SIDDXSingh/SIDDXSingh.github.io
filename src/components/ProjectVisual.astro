@@ -1,0 +1,18 @@
+---
+interface Props { slug: string }
+const { slug } = Astro.props;
+const visuals: Record<string, { label: string; title: string; caption: string; nodes: string[]; kind: string }> = {
+  passkeys: { label: 'Identity', title: 'One service. Two paths.', caption: 'Shared WebAuthn service for in-house and RuPay authentication.', nodes: ['Device', 'Passkey service', 'ACS'], kind: 'identity' },
+  imobile: { label: 'Design & integration', title: 'Approval, in the banking app.', caption: 'Architecture-reviewed HLD and LLD with OTP fallback.', nodes: ['ACS challenge', 'iMobile', 'Approval'], kind: 'approval' },
+  'hdfc-kavach': { label: 'Issuer integration', title: 'A choice at checkout.', caption: 'Bank-app approval integrated into the existing challenge.', nodes: ['ACS challenge', 'Kavach', 'Approval'], kind: 'approval' },
+  'hdfc-netsafe': { label: 'Migration & modernization', title: '120M+', caption: 'Transaction records migrated without downtime.', nodes: ['SQL Server', 'Reconcile', 'MySQL'], kind: 'migration' },
+  maximizer: { label: 'Event-driven services', title: '500K+', caption: 'Daily audit events for routing and provider analysis.', nodes: ['Routing', 'Kafka', 'Audit'], kind: 'events' },
+};
+const visual = visuals[slug];
+---
+{visual && <div class:list={['project-visual', `project-visual-${visual.kind}`]}>
+  <div class="visual-caption"><span>{visual.label}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6h7v8M6 10v7h8"/></svg></div>
+  <div class="visual-result"><p class:list={['visual-title', ['migration', 'events'].includes(visual.kind) && 'visual-number']}>{visual.title}</p><p>{visual.caption}</p></div>
+  <div class="visual-flow" aria-label="Simplified system overview">{visual.nodes.map((node, i) => <><span>{node}</span>{i < visual.nodes.length - 1 && <svg viewBox="0 0 32 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 8h29m-5-5 5 5-5 5"/></svg>}</>)}</div>
+  <span class="visual-footnote">{visual.kind === 'migration' ? 'Zero-downtime cutover' : visual.kind === 'events' ? 'Asynchronous audit pipeline' : 'Simplified system overview'}</span>
+</div>}

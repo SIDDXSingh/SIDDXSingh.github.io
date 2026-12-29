@@ -1,28 +1,39 @@
-const flowSteps = [
-  { title: 'Authenticate', description: 'Device biometrics, passkeys, and bank-app approvals that help payments feel simpler and safer.', href: '/work/flashpay', link: 'Explore authentication work' },
-  { title: 'Route', description: 'Configurable provider selection and fallback, giving each payment a clear path through the system.', href: '/work/maximizer', link: 'Explore payment routing' },
-  { title: 'Reconcile', description: 'Large-scale migrations checked carefully from start to finish, with records accounted for and no planned downtime.', href: '/work/hdfc-netsafe', link: 'Explore platform modernization' },
-];
-document.querySelectorAll<HTMLButtonElement>('[data-flow-step]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const index = Number(button.dataset.flowStep);
-    const step = flowSteps[index];
-    document.querySelectorAll('[data-flow-step]').forEach((item) => {
-      const active = item === button;
-      item.classList.toggle('is-active', active);
-      item.setAttribute('aria-pressed', String(active));
-    });
-    const map = document.querySelector<HTMLElement>('.system-map');
-    if (map) map.dataset.flowStage = String(index);
-    for (const [selector, value] of [['[data-flow-core]', step.title], ['[data-flow-description]', step.description]]) {
-      const target = document.querySelector(selector);
-      if (target) target.textContent = value;
-    }
-    const link = document.querySelector<HTMLAnchorElement>('[data-flow-link]');
-    if (link) { link.href = step.href; link.textContent = `${step.link} +`; }
+import { enter } from './motion';
+const capabilityButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-capability]')];
+const capabilityPanels = [...document.querySelectorAll<HTMLElement>('[data-capability-panel]')];
+function selectCapability(id: string, animate = true) {
+  capabilityButtons.forEach((button) => {
+    const selected = button.dataset.capability === id;
+    button.classList.toggle('is-active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+  capabilityPanels.forEach((panel) => {
+    const wasHidden = panel.hidden;
+    panel.hidden = panel.dataset.capabilityPanel !== id;
+    if (animate && wasHidden && !panel.hidden) enter(panel);
+  });
+}
+const controls = document.querySelector<HTMLElement>('[data-capability-controls]');
+if (controls) {
+  selectCapability('services', false);
+  controls.hidden = false;
+}
+capabilityButtons.forEach((button, index) => {
+  button.addEventListener('click', () => selectCapability(button.dataset.capability!));
+  button.addEventListener('keydown', (event) => {
+    let next = index;
+    if (event.key === 'ArrowRight') next = (index + 1) % capabilityButtons.length;
+    else if (event.key === 'ArrowLeft') next = (index - 1 + capabilityButtons.length) % capabilityButtons.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = capabilityButtons.length - 1;
+    else return;
+    event.preventDefault();
+    capabilityButtons[next].focus();
+    selectCapability(capabilityButtons[next].dataset.capability!);
   });
 });
 
+document.querySelector<HTMLElement>('[data-work-filters]')?.removeAttribute('hidden');
 const projects = [...document.querySelectorAll<HTMLElement>('[data-project-category]')];
 document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((button) => {
   button.addEventListener('click', () => {
@@ -33,31 +44,14 @@ document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((button) =
     let count = 0;
     projects.forEach((project) => {
       project.hidden = button.dataset.filter !== 'all' && project.dataset.projectCategory !== button.dataset.filter;
-      if (!project.hidden) { count++; project.classList.add('is-visible'); }
+      if (!project.hidden) count++;
     });
     const status = document.querySelector('[data-filter-status]');
     if (status) status.textContent = `${count} projects shown`;
   });
 });
 
-const search = document.querySelector<HTMLInputElement>('#skill-search');
-search?.addEventListener('input', () => {
-  const query = search.value.trim().toLowerCase();
-  let count = 0;
-  document.querySelectorAll<HTMLElement>('[data-skill-group]').forEach((group) => {
-    let matches = 0;
-    group.querySelectorAll<HTMLElement>('li').forEach((item) => {
-      item.hidden = !item.textContent?.toLowerCase().includes(query);
-      if (!item.hidden) matches++;
-    });
-    group.hidden = matches === 0;
-    if (matches) group.classList.add('is-visible');
-    count += matches;
-  });
-  const status = document.querySelector('[data-skill-status]');
-  if (status) status.textContent = query ? `${count} matching skill${count === 1 ? '' : 's'}${count ? '' : ' — try another term.'}` : '';
-});
-
+document.querySelector<HTMLButtonElement>('[data-copy-email]')?.removeAttribute('hidden');
 document.querySelector<HTMLButtonElement>('[data-copy-email]')?.addEventListener('click', async (event) => {
   const button = event.currentTarget as HTMLButtonElement;
   const status = document.querySelector('[data-copy-status]');
@@ -78,4 +72,5 @@ function updateProgress() {
 }
 window.addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateProgress); } }, { passive: true });
 window.addEventListener('resize', updateProgress);
+new ResizeObserver(updateProgress).observe(document.body);
 updateProgress();

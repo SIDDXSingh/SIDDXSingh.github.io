@@ -1,55 +1,55 @@
 ---
-import BrandLogo from './BrandLogo.astro';
-import { skillGroups, skillMarquee } from '../data/skills';
-import type { LogoKey } from '../data/logos';
-import { logos } from '../data/logos';
-
-const midpoint = Math.ceil(skillMarquee.length / 2);
-const rowOne = skillMarquee.slice(0, midpoint);
-const rowTwo = skillMarquee.slice(midpoint);
-const marqueeOne = [...rowOne, ...rowOne];
-const marqueeTwo = [...rowTwo, ...rowTwo];
+import { skillGroups } from '../data/skills';
+import { site } from '../data/site';
+import SkillIcon from './SkillIcon.astro';
+const order = ['languages', 'frameworks', 'data', 'infrastructure', 'testing', 'engineering', 'ml', 'identity'];
+const displayGroups = order.map((id) => skillGroups.find((group) => group.id === id)!);
+const total = skillGroups.reduce((count, group) => count + group.items.length, 0);
 ---
-
 <section id="skills" class="section-pad-wide">
-  <div class="reveal" data-reveal>
-    <p class="eyebrow">Capabilities</p>
-    <h2 class="heading-section mt-3">Skills</h2>
-    <p class="section-lead">
-      Every skill is listed with what it was used for. Select a card to keep that skill in focus.
-    </p>
+  <div class="skills-heading">
+    <div>
+      <p class="eyebrow">Tools & practice</p>
+      <h2 class="heading-section mt-3">Skills & toolkit</h2>
+      <p class="section-lead">From system design to production tooling. Explore the technologies and practices behind my work.</p>
+    </div>
+    <a href={site.resumePath} class="skills-resume-link" target="_blank" rel="noopener noreferrer">View résumé <span aria-hidden="true">↗</span></a>
   </div>
-
-  <div class="skill-search-wrap">
-    <label for="skill-search" class="eyebrow">Find a skill</label>
-    <input id="skill-search" type="search" placeholder="Try Java, Kafka, or authentication…" autocomplete="off" />
-    <p class="skill-search-status" data-skill-status role="status"></p>
+  <div class="skills-explorer" data-skill-controls hidden>
+    <div class="skill-search-wrap">
+      <label for="skill-search">Find a skill</label>
+      <div class="skill-search-control">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
+        <input id="skill-search" type="search" placeholder="Search Java, system design, EC2…" autocomplete="off" aria-describedby="skill-search-status" />
+        <button type="button" data-clear-skills hidden>Clear</button>
+      </div>
+    </div>
+    <div class="skill-filters" role="group" aria-label="Filter skill categories">
+      <button type="button" data-skill-filter="all" aria-pressed="true" aria-controls="skill-groups" class="is-active">All skills <span>{total}</span></button>
+      {displayGroups.map((group) => <button type="button" data-skill-filter={group.id} aria-pressed="false" aria-controls="skill-groups">{group.label}</button>)}
+    </div>
+    <p id="skill-search-status" class="skill-search-status" data-skill-status role="status">{total} skills across {displayGroups.length} groups. Select a skill for context.</p>
   </div>
-  <div class="mt-10 space-y-12">
-    {
-      skillGroups.map((group) => (
-        <div class="reveal" data-reveal data-skill-group>
-          <h3 class="text-lg font-semibold tracking-tight">{group.title}</h3>
-          <ul class="mt-5 grid gap-4 sm:grid-cols-2">
-            {group.items.map((item) => (
-              <li>
-                <button
-                  type="button"
-                  class="skill-card surface-card flex h-full w-full flex-col items-start p-5 text-left md:p-6"
-                  data-skill-card={item.name}
-                  aria-pressed="false"
-                >
-                  <span class="flex items-center gap-3">
-                    {item.logo && item.logo in logos && <BrandLogo name={item.logo as LogoKey} size={28} />}
-                    <span class="text-lg font-semibold text-[color:var(--color-text)]">{item.name}</span>
-                  </span>
-                  <span class="mt-3 text-base leading-relaxed text-muted">{item.detail}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
+  <div id="skill-groups" class="skill-groups">
+    {displayGroups.map((group) => (
+      <div class="skill-group" data-skill-group={group.id}>
+        <div class="skill-group-intro"><h3>{group.title}</h3><p>{group.description}</p></div>
+        <ul class="skill-list">
+          {group.items.map((item) => (
+            <li data-skill-item data-skill-aliases={item.aliases}>
+              <details class="skill-tile">
+                <summary>
+                  <SkillIcon item={item} />
+                  <svg class="skill-disclosure" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 8 4 4 4-4" /></svg>
+                  <span class="skill-name">{item.name}</span>
+                </summary>
+                <div class="skill-detail"><p>{item.detail}</p>{item.tags && <ul class="skill-tags">{item.tags.map((tag) => <li>{tag}</li>)}</ul>}</div>
+              </details>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
   </div>
+  <div class="skill-empty" data-skill-empty hidden><h3>No matching skills</h3><p>Try another term or explore all categories.</p><button type="button" class="btn-secondary" data-reset-skills>Reset filters</button></div>
 </section>

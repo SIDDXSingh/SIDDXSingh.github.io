@@ -26,7 +26,7 @@ const width = logo.wide ? Math.round(size * (name === 'wibmo' ? 5.4 : name === '
     logo.darkSrc && (
       <img
         src={logo.darkSrc}
-        alt=""
+        alt={logo.alt}
         width={width}
         height={size}
         class:list={['brand-logo', 'brand-logo-wide', 'logo-theme-dark', className]}

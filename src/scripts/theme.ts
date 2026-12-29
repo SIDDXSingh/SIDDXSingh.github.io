@@ -1,5 +1,6 @@
 const btn = document.getElementById('theme-toggle');
 const root = document.documentElement;
+if (btn) btn.hidden = false;
 
 function setLabel() {
   if (!btn) return;

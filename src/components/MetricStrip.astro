@@ -1,24 +1,16 @@
 ---
 import { impactMetrics } from '../data/metrics';
 ---
-
-<section class="impact-strip section-pad-wide py-8 md:py-10" aria-label="Impact metrics">
-  <ul class="metric-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-    {
-      impactMetrics.map((m, i) => (
-        <li class="metric-card reveal" data-reveal style={`transition-delay: ${i * 50}ms`}>
-          <p
-            class="font-mono text-3xl font-medium tracking-tight text-[color:var(--color-text)]"
-            {...(m.numeric != null
-              ? { 'data-count-end': String(m.numeric), 'data-count-suffix': m.suffix ?? '' }
-              : {})}
-          >
-            {m.numeric == null ? m.value : `${m.numeric.toLocaleString()}${m.suffix ?? ''}`}
-          </p>
-          <p class="mt-3 text-base text-[color:var(--color-text)]">{m.label}</p>
-          <p class="mt-1 text-sm leading-relaxed text-muted">{m.hint}</p>
-        </li>
-      ))
-    }
+<section class="impact-strip section-pad-wide" aria-label="Selected engineering outcomes">
+  <ul class="metric-grid">
+    {impactMetrics.map((metric) => (
+      <li class="metric-card">
+        <a href={metric.href} aria-label={`${metric.value} ${metric.label}: read the case study`}>
+        <p class="metric-value">{metric.value}</p>
+        <p class="metric-label">{metric.label}</p>
+        <p class="metric-hint">{metric.hint}</p>
+        </a>
+      </li>
+    ))}
   </ul>
 </section>

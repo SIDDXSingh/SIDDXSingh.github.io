@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
-import HomeTabs, { type MobileTabId } from '../components/HomeTabs.astro';
+import HomeTabs from '../components/HomeTabs.astro';
 
 interface Props {
   title?: string;
@@ -16,15 +16,6 @@ const {
   path = '/',
   home = false,
 } = Astro.props;
-
-function mobileTabFromPath(pathname: string): MobileTabId {
-  if (pathname.startsWith('/work')) return 'work';
-  if (pathname.startsWith('/lab')) return 'lab';
-  if (pathname === '/resume') return 'experience';
-  return 'home';
-}
-
-const mobileTab = mobileTabFromPath(Astro.url.pathname);
 
 const canonical = new URL(path, site.url).href;
 const fullTitle = title === site.name ? `${site.name} · ${site.role} at ${site.company}` : `${title} · ${site.name}`;
@@ -57,29 +48,24 @@ const fullTitle = title === site.name ? `${site.name} · ${site.role} at ${site.
     <title>{fullTitle}</title>
     <script is:inline>
       (function () {
+        document.documentElement.classList.add('js');
+        document.documentElement.classList.add('dark');
         try {
-          const stored = localStorage.getItem('theme');
-          document.documentElement.classList.add('js');
-          if (stored !== 'light') {
-            document.documentElement.classList.add('dark');
-          }
+          if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark');
         } catch (_) {}
       })();
     </script>
   </head>
   <body
     class:list={['min-h-screen antialiased', home && 'is-home', 'has-mobile-tabs']}
-    data-home-tab={mobileTab}
   >
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="reading-progress" aria-hidden="true"></div>
     <slot />
-    <HomeTabs activeTab={mobileTab} isHome={home} />
+    <HomeTabs />
     <script>
       import '../scripts/interactions.ts';
       import '../scripts/theme.ts';
-      import '../scripts/counters.ts';
-      import '../scripts/reveal.ts';
       import '../scripts/nav.ts';
       import '../scripts/skills.ts';
       import '../scripts/home-tabs.ts';

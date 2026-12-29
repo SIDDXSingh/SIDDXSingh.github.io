@@ -10,11 +10,13 @@ export const site = {
   resumePage: '/resume',
   photo: '/photo.jpg',
   url: 'https://siddxsingh.github.io',
-  heroTitle: 'I build the authentication and payment systems people use at checkout.',
+  heroOpening: 'I build',
+  heroSubject: 'distributed systems',
+  heroConclusion: 'for scale and reliability.',
   heroSubtitle:
-    'Software Engineer at PayU in Bengaluru. I lead ICICI engineering work in Wibmo ACS and build issuer authentication, payment routing, and high-volume reliability for banks including ICICI, HDFC, and Axis.',
+    'I’m Siddharth, a software engineer at PayU. I build backend services, event-driven systems, and large-scale data migrations, with experience across payment and authentication platforms.',
   summary:
-    'Backend engineer with 3+ years at PayU. I design and ship Java and Spring Boot services for card authentication, payment routing, large-scale migrations, and production reliability across ICICI, HDFC, and Axis.',
+    'Siddharth Singh is a backend and distributed-systems engineer at PayU, building Java services, event-driven systems, large-scale data migrations, and reliable payment and authentication platforms.',
 } as const;
 
 export const navLinks = [
@@ -34,4 +36,10 @@ export const systems = [
   'ICICI Bank',
   'HDFC Bank',
   'RuPay',
+] as const;
+
+export const mobileNavLinks = [
+  ...navLinks.slice(0, 3),
+  { href: '/#education', label: 'Education' },
+  ...navLinks.slice(3),
 ] as const;

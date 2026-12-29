@@ -1,56 +1,28 @@
 ---
 import type { CaseStudy } from '../data/caseStudies';
-import { stackLogo } from '../data/logos';
-import BrandLogo from './BrandLogo.astro';
-
-interface Props {
-  study: CaseStudy;
-  featured?: boolean;
-}
-
-const { study, featured = false } = Astro.props;
-const logos = [...new Set(study.stack.map((item) => stackLogo[item]).filter(Boolean))];
+import ProjectVisual from './ProjectVisual.astro';
+interface Props { study: CaseStudy; featured?: boolean; index?: number }
+const { study, featured = false, index = 0 } = Astro.props;
 ---
-
-<article
-  class:list={['surface-card work-card reveal overflow-hidden', featured && 'work-featured md:col-span-2']}
-  data-reveal
+<article class:list={['work-card', featured && 'work-featured']}
   data-project-category={['hdfc-netsafe', 'maximizer'].includes(study.slug) ? 'platforms' : 'authentication'}
-  data-work-tags={study.tags.join(',')}
->
-  {
-    study.images && study.images.length > 0 && (
-      <a href={`/work/${study.slug}`} class="flashpay-strip" aria-label={`${study.title} screens`}>
-        {study.images.slice(0, featured ? 5 : 3).map((image) => (
-          <img src={image.src} alt={image.alt} loading="lazy" />
-        ))}
-      </a>
-    )
-  }
-  <div class="work-content p-5 md:p-6">
-  <p class="eyebrow">{featured ? 'Featured project · Authentication' : study.era}</p>
-  <h3 class="mt-2 text-xl font-semibold tracking-tight md:text-2xl">
-    <a href={`/work/${study.slug}`} class="hover:underline">
-      {study.title}
-    </a>
-  </h3>
-  <p class="mt-3 text-base leading-relaxed text-muted">{study.summary}</p>
-  <ul class="mt-4 space-y-2 text-base text-muted">
-    {study.highlights.map((item) => <li class="border-l border-border pl-3">{item}</li>)}
-  </ul>
-  <div class="work-meta mt-4 flex flex-wrap items-center gap-2">
-    {
-      logos.slice(0, 4).map((name) => (
-        <span class="logo-chip">
-          <BrandLogo name={name} size={16} />
-        </span>
-      ))
-    }
-    <span class="font-mono text-[11px] text-muted">{study.stack.slice(0, 5).join(' · ')}</span>
+  data-work-tags={study.tags.join(',')}>
+  <div class="work-content">
+    <div class="work-kicker"><span class="work-index">{String(index + 1).padStart(2, '0')}</span><p class="eyebrow">{featured ? 'Featured project · Authentication' : study.era}</p></div>
+    <h3><a href={`/work/${study.slug}`}>{study.title}</a></h3>
+    <p class="work-summary">{study.summary}</p>
+    <details class="work-details">
+      <summary>My contribution <span aria-hidden="true">+</span></summary>
+      <ul>{study.highlights.map((item) => <li>{item}</li>)}</ul>
+    </details>
+    <p class="work-stack">{study.stack.slice(0, 5).join(' · ')}</p>
+    <a href={`/work/${study.slug}`} class="project-link" aria-label={`Read ${study.title} case study`}>Read case study <span class="project-link-icon" aria-hidden="true">↗</span></a>
   </div>
-  <a href={`/work/${study.slug}`} class="mt-5 inline-flex items-center gap-2 text-base font-semibold text-link hover:underline">
-    View project
-    <span class="project-link-icon" aria-hidden="true">+</span>
+  <a href={`/work/${study.slug}`} class="work-preview" aria-label={`Explore ${study.title}`}>
+    {study.images?.length ? <div class="project-screens">
+      <div class="visual-caption"><span>FlashPay · Checkout experience</span><span aria-hidden="true">↗</span></div>
+      <div class="project-phone-pair">{[study.images[1], study.images[4]].map((image) => <img src={image.src} alt={image.alt} loading="lazy" width="180" height="390" />)}</div>
+      <p>Device biometric approval. OTP fallback.</p>
+    </div> : <ProjectVisual slug={study.slug} />}
   </a>
-  </div>
 </article>

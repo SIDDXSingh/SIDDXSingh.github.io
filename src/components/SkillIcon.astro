@@ -1,0 +1,25 @@
+---
+import { logos } from '../data/logos';
+import type { SkillItem, SkillIconName } from '../data/skills';
+interface Props { item: SkillItem }
+const { item } = Astro.props;
+const logo = item.logo ? logos[item.logo] : undefined;
+const paths: Record<SkillIconName, string> = {
+  systems: 'M3 3h7v6H3Zm11 12h7v6h-7ZM14 3h7v6h-7ZM6.5 9v9H14M10 6h4',
+  nodes: 'M9 3h6v5H9ZM2 16h6v5H2Zm14 0h6v5h-6ZM12 8v4M5 16v-4h14v4',
+  code: 'm8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18',
+  branches: 'M5 3v18M5 8h8a5 5 0 0 1 5 5v8M5 16h5M15 18l3 3 3-3',
+  cycle: 'M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6',
+  layers: 'm12 3 10 5-10 5L2 8Zm-9 10 9 5 9-5M3 18l9 5 9-5',
+  database: 'M21 6c0 2.2-4 4-9 4s-9-1.8-9-4 4-4 9-4 9 1.8 9 4Zm0 0v12c0 2.2-4 4-9 4s-9-1.8-9-4V6m0 6c0 2.2 4 4 9 4s9-1.8 9-4',
+  shield: 'M12 2 3 6v6c0 5 5 8 9 10 4-2 9-5 9-10V6Zm-5 10 3 3 7-7',
+};
+---
+{logo ? (
+  <>
+  <img src={logo.src} width="36" height="36" alt="" loading="lazy" decoding="async" class:list={['skill-logo', logo.darkSrc && 'logo-theme-light', ['kafka', 'karate'].includes(item.logo!) && 'skill-logo-monochrome']} />
+  {logo.darkSrc && <img src={logo.darkSrc} width="36" height="36" alt="" loading="lazy" decoding="async" class="skill-logo logo-theme-dark" />}
+  </>
+) : (
+  <svg class="skill-concept-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[item.icon ?? 'systems']} /></svg>
+)}

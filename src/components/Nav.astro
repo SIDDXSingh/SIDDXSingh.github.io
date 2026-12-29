@@ -1,61 +1,27 @@
 ---
-import { site, navLinks } from '../data/site';
+import { site, navLinks, mobileNavLinks } from '../data/site';
 import BrandMark from './BrandMark.astro';
 ---
-
 <header class="site-header sticky top-0 z-50">
-  <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 sm:px-6 md:px-8">
-    <a href="/" class="site-brand flex min-w-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight text-[color:var(--color-text)]" aria-label={site.name}>
-      <BrandMark size={36} />
-      <span class="hidden truncate sm:inline">{site.name}</span>
+  <div class="header-inner">
+    <a href="/#home" class="site-brand" aria-label={`${site.name} — home`}>
+      <BrandMark size={32} /><span>{site.name}</span>
     </a>
-
-    <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
-      {
-        navLinks.map((link) => (
-          <a href={link.href} data-nav-link class="nav-link">
-            {link.label}
-          </a>
-        ))
-      }
+    <nav class="desktop-nav" aria-label="Primary">
+      {navLinks.map((link) => <a href={link.href} data-nav-link class="nav-link">{link.label}</a>)}
     </nav>
-
-    <div class="flex items-center gap-2">
-      <button
-        type="button"
-        id="theme-toggle"
-        class="theme-toggle"
-        aria-label="Toggle light and dark theme" title="Toggle light and dark theme"
-      >
-        Dark
-      </button>
-      <a href={site.resumePage} class="btn-primary nav-resume">Resume</a>
-      <button
-        type="button"
-        id="nav-toggle"
-        class="menu-toggle lg:hidden"
-        aria-expanded="false"
-        aria-controls="mobile-nav"
-      >
-        Menu
-      </button>
+    <div class="header-actions">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle light and dark theme" hidden>Light</button>
+      <a href={site.resumePage} class="btn-primary nav-resume">Résumé</a>
+      <details class="mobile-menu" id="mobile-menu">
+        <summary class="menu-toggle">Menu</summary>
+        <nav class="mobile-nav" aria-label="Mobile">
+          <ul>
+            {mobileNavLinks.map((link) => <li><a href={link.href} class="mobile-nav-link">{link.label}</a></li>)}
+            <li><a href={site.resumePage} class="mobile-nav-link">Résumé</a></li>
+          </ul>
+        </nav>
+      </details>
     </div>
   </div>
-
-  <nav id="mobile-nav" class="mobile-nav lg:hidden" aria-label="Mobile" hidden>
-    <ul class="mx-auto flex max-w-[1200px] flex-col gap-1 px-4 py-4 sm:px-6">
-      {
-        navLinks.map((link) => (
-          <li>
-            <a href={link.href} class="mobile-nav-link">
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
-      <li>
-        <a href={site.resumePage} class="mobile-nav-link font-semibold">Resume</a>
-      </li>
-    </ul>
-  </nav>
 </header>
